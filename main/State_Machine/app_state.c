@@ -10,8 +10,6 @@ static const char *TAG = "APP_STATES";
 static volatile app_state_t current_state = STATE_SELECTION;
 static volatile uint16_t s_remaining_sec;
 
-
-
 uint16_t app_get_remaining(void) {
     return s_remaining_sec;
 }

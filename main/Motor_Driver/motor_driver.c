@@ -11,6 +11,9 @@
 static const char *TAG = "Motor_Driver";
 
 volatile int tick_count = 0;
+static int last_tick;
+
+bool update_ui = false;
 
 static void IRAM_ATTR encoder_isr_handler(void *arg) {
     static uint8_t old_AB = 3; // Assumes idle HIGH (0b11)
@@ -24,11 +27,11 @@ static void IRAM_ATTR encoder_isr_handler(void *arg) {
 
     if (step_accum >= STEPS_PER_DETENT) {
         step_accum = 0;
-        encoder_dir_t dir = ENC_DIR_CW;
+        encoder_dir_t dir = ENC_DIR_CCW;
         xQueueSendFromISR(encoder_queue, &dir, NULL);
     } else if (step_accum <= -STEPS_PER_DETENT) {
         step_accum = 0;
-        encoder_dir_t dir = ENC_DIR_CCW;
+        encoder_dir_t dir = ENC_DIR_CW;
         xQueueSendFromISR(encoder_queue, &dir, NULL);
     }
 }
@@ -70,18 +73,50 @@ void encoder_task(void *pvParameters) {
     int32_t ccw_turns= 0;
 
     while (1) {
+
+        // Getting the limits of the selection
+        const field_limits_t *limits = settings_get_limits(SEL_WORK_DURATION);
+        int max_tick = limits->max / 5;
+        int min_tick = limits->min / 5;
+        int def_tick = limits->def / 5;
+
         // Blocks until a CW or CCW turn occurs (0% CPU usage while idle)
         if (xQueueReceive(encoder_queue, &dir, portMAX_DELAY)) {
             if (dir == ENC_DIR_CW) {
-                tick_count++;
+                if ((tick_count + def_tick) + 1 < max_tick) {
+                    tick_count++;
+                    update_ui = true;
+                }
+                
                 cw_turns++;
-                ESP_LOGI(TAG, "CW turn  | Total CW: %ld", cw_turns);
+                ESP_LOGI(TAG, "CW turn  | Total tick count: %ld", tick_count);
 
             } else if (dir == ENC_DIR_CCW) {
-                tick_count--;
+                if ((tick_count + def_tick) + 1 > min_tick) {
+                    tick_count--;
+                    update_ui = true;
+                }
+
                 ccw_turns++;
-                ESP_LOGI(TAG, "CCW turn | Total CCW: %ld", ccw_turns);
+                ESP_LOGI(TAG, "CCW turn | Total tick count: %ld", tick_count);
             }
         }
+
+        if (tick_count != last_tick && update_ui) {
+            last_tick = tick_count;
+
+            lv_lock();
+            lv_async_call(update_tick_cb, NULL);
+            lv_unlock();
+
+            update_ui = false;
+        }
+
+        
+        vTaskDelay(pdMS_TO_TICKS(10));
     }
+}
+
+int get_encoder_count(void) {
+    return tick_count;
 }

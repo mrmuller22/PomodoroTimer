@@ -30,5 +30,6 @@ extern volatile int tick_count;
 
 void encoder_task(void *pvParameters);
 void encoder_init(void);
+int get_encoder_count(void);
 
 #endif

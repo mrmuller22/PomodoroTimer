@@ -13,7 +13,7 @@ void app_main(void)
     LVGL_Init();
     UI_Init();
 
-    // Creating the touchscreen task
+    // Creating the touch sensor task
     xTaskCreate(
         ttp223_task, 
         "ttp223_task", 

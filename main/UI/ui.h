@@ -17,5 +17,6 @@ void UI_Init();
 void ui_tick();
 
 void loadScreen(enum ScreensEnum screenId);
+void update_tick_cb(void *user_data);
 
 #endif /*UI_H*/

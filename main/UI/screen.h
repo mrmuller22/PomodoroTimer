@@ -6,6 +6,7 @@
 
 #define DEG_TO_RAD (3.14159265f / 180.0f)
 #define TICK_COUNT 12
+#define OUTLINE_COUNT   6
 
 enum ScreensEnum {
     _SCREEN_ID_FIRST = 1,
@@ -19,6 +20,7 @@ typedef struct _objects_t {
 
     // Widgets
     lv_obj_t *ticks[TICK_COUNT];
+    lv_obj_t *tick_outline[6];
     lv_obj_t *timer_label;
 
 } objects_t;
