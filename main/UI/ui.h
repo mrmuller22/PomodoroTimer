@@ -11,12 +11,14 @@ extern volatile bool timer_active;
 extern volatile bool timer_paused;
 
 extern volatile int tick_count;
+extern volatile uint8_t current_field;
 
 
 void UI_Init();
 void ui_tick();
 
 void loadScreen(enum ScreensEnum screenId);
+void update_field_cb(void);
 void update_tick_cb(void *user_data);
 
 #endif /*UI_H*/

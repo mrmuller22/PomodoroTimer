@@ -47,6 +47,8 @@ void ttp223_task(void *pvParameters) {
             button_pressed = true;
             press_count++;
             
+            // Trigger UI to update
+            update_field_cb();
 
             is_latched = false;   
         }

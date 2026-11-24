@@ -25,12 +25,18 @@ typedef struct {
     uint8_t def;
 } field_limits_t;
 
+static const char *k_label_fmt[SEL_COUNT] = {
+    "%02d:00", "%02d", "%02d:00", "%02d:00" 
+};
+
 extern timer_settings_t timer_settings;
 
 extern volatile bool timer_paused;
 extern volatile bool timer_active;
+extern volatile uint8_t current_field;
 
 const field_limits_t *settings_get_limits(setting_field_t f);
 void settings_load_defaults(timer_settings_t *s);
+uint8_t get_current_settings_field(void);
 
 #endif

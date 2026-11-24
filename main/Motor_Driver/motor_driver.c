@@ -13,6 +13,7 @@ static const char *TAG = "Motor_Driver";
 volatile int tick_count = 0;
 static int last_tick;
 
+
 bool update_ui = false;
 
 static void IRAM_ATTR encoder_isr_handler(void *arg) {
@@ -75,15 +76,17 @@ void encoder_task(void *pvParameters) {
     while (1) {
 
         // Getting the limits of the selection
-        const field_limits_t *limits = settings_get_limits(SEL_WORK_DURATION);
-        int max_tick = limits->max / 5;
-        int min_tick = limits->min / 5;
-        int def_tick = limits->def / 5;
+        current_field = get_current_settings_field();
+        const field_limits_t *limits = settings_get_limits(current_field);
+        int max_tick = (limits->max / 5) - 1;
+        int min_tick = (limits->min / 5) - 1;
+        int def_tick = (limits->def / 5) - 1;
 
         // Blocks until a CW or CCW turn occurs (0% CPU usage while idle)
         if (xQueueReceive(encoder_queue, &dir, portMAX_DELAY)) {
             if (dir == ENC_DIR_CW) {
-                if ((tick_count + def_tick) + 1 < max_tick) {
+                if ((tick_count + def_tick) < max_tick) {
+                    ESP_LOGI(TAG, "Current Tick: %ld, MAX TICK: %ld", (tick_count + def_tick), max_tick);
                     tick_count++;
                     update_ui = true;
                 }
@@ -92,7 +95,8 @@ void encoder_task(void *pvParameters) {
                 ESP_LOGI(TAG, "CW turn  | Total tick count: %ld", tick_count);
 
             } else if (dir == ENC_DIR_CCW) {
-                if ((tick_count + def_tick) + 1 > min_tick) {
+                if ((tick_count + def_tick) > min_tick) {
+                    ESP_LOGI(TAG, "Current Tick: %ld, MIN TICK: %ld", (tick_count + def_tick) - 1, min_tick);
                     tick_count--;
                     update_ui = true;
                 }
@@ -111,9 +115,6 @@ void encoder_task(void *pvParameters) {
 
             update_ui = false;
         }
-
-        
-        vTaskDelay(pdMS_TO_TICKS(10));
     }
 }
 

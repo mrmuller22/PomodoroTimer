@@ -1,6 +1,10 @@
 #include <stdio.h>
 
+#include "esp_log.h"
+#include "TTP223_Driver/TTP223_Driver.h"
 #include "settings.h"
+
+static const char *TAG = "SETTINGS";
 
 timer_settings_t timer_settings = {
     .work_duration = 25,
@@ -18,6 +22,7 @@ static const field_limits_t k_limits[SEL_COUNT] = {
 
 volatile bool timer_active = false;
 volatile bool timer_paused = false;
+volatile uint8_t current_field = 0;
 
 const field_limits_t *settings_get_limits(setting_field_t f) {
     return &k_limits[f];
@@ -28,4 +33,13 @@ void settings_load_defaults(timer_settings_t *s) {
     s->intervals        = k_limits[SEL_INTERVALS].def;
     s->short_break_duration = k_limits[SEL_SHORT_BREAK_DURATION].def;
     s->long_break_duration  = k_limits[SEL_LONG_BREAK_DURATION].def;
+}
+
+uint8_t get_current_settings_field(void) {
+    if (press_count <= 3) {
+        ESP_LOGI(TAG, "Press Count: %u", press_count);
+        return press_count;
+    }
+
+    return -1;
 }

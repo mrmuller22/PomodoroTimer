@@ -29,10 +29,11 @@ esp_err_t LVGL_Init(void)
 #if LVGL_VERSION_MAJOR >= 9
         .color_format = LV_COLOR_FORMAT_RGB565,  
 #endif
+        // Set to F, F, F for default screen rotation
         .rotation = {
             .swap_xy = false,
-            .mirror_x = false,
-            .mirror_y = false,
+            .mirror_x = true, 
+            .mirror_y = true,
         },
         .flags = {
             .buff_dma = true,
@@ -42,9 +43,6 @@ esp_err_t LVGL_Init(void)
         }};
     lvgl_disp = lvgl_port_add_disp(&disp_cfg);
 
-    ESP_LOGI(TAG, "max_transfer_sz=%d, free DMA=%u, largest DMA block=%u",
-         (int)ESP_PANEL_HOST_SPI_MAX_TRANSFER_SIZE,
-         (unsigned)heap_caps_get_free_size(MALLOC_CAP_DMA),
-         (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_DMA));
+    
     return ESP_OK;
 }

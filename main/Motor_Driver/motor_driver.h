@@ -27,6 +27,7 @@ typedef enum {
 #define ROTARY_TASK_PRIORITY    2
 
 extern volatile int tick_count;
+extern volatile uint8_t current_field;
 
 void encoder_task(void *pvParameters);
 void encoder_init(void);

@@ -13,6 +13,8 @@ void app_main(void)
     LVGL_Init();
     UI_Init();
 
+    encoder_init();
+
     // Creating the touch sensor task
     xTaskCreate(
         ttp223_task, 
@@ -23,7 +25,6 @@ void app_main(void)
         NULL
     );
 
-    encoder_init();
 
     // Main loop for main task
     while (1) {
