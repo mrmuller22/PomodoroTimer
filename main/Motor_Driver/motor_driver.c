@@ -121,3 +121,5 @@ void encoder_task(void *pvParameters) {
 int get_encoder_count(void) {
     return tick_count;
 }
+
+/* Create the feature to rumble the motor when the level is finished... */

@@ -38,5 +38,6 @@ extern volatile uint8_t current_field;
 const field_limits_t *settings_get_limits(setting_field_t f);
 void settings_load_defaults(timer_settings_t *s);
 uint8_t get_current_settings_field(void);
+void update_run_settings_field(int field, int tick_count);
 
 #endif

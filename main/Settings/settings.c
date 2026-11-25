@@ -43,3 +43,44 @@ uint8_t get_current_settings_field(void) {
 
     return -1;
 }
+
+void update_run_settings_field(int field, int tick_count) {\
+
+    uint8_t *settings_field = NULL;
+    
+    // Retreiving Field Limit
+    const field_limits_t *limits = settings_get_limits(field);
+
+    // Calculate Default Tick
+    int def_tick = (limits->def / limits->step);
+
+    // Calculating Field data
+    int field_data = (def_tick + tick_count) * limits->step;
+
+    switch (field) {
+        case 0:
+            settings_field = &timer_settings.work_duration; 
+            break;
+
+        case 1:
+            settings_field = &timer_settings.intervals; 
+            break;
+
+        case 2:
+            settings_field = &timer_settings.short_break_duration; 
+            break;
+
+        case 3:
+            settings_field = &timer_settings.long_break_duration; 
+            break;
+    };
+
+    *settings_field = field_data;
+
+    ESP_LOGI(TAG, "------------ Current Setting Fields ------------");
+    ESP_LOGI(TAG, "Work Duration: %02d:00", timer_settings.work_duration);
+    ESP_LOGI(TAG, "Intervals: %02d", timer_settings.intervals);
+    ESP_LOGI(TAG, "Short Break Duration: %02d:00", timer_settings.short_break_duration);
+    ESP_LOGI(TAG, "Long Break Duration: %02d:00", timer_settings.long_break_duration);
+    ESP_LOGI(TAG, "------------------------------------------------");
+}

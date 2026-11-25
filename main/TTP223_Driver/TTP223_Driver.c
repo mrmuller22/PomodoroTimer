@@ -4,6 +4,7 @@
 #include "driver/gpio.h"
 #include "esp_log.h"
 #include "UI/ui.h"
+#include "settings.h"
 
 #include "TTP223_Driver.h"
 
@@ -45,6 +46,10 @@ void ttp223_task(void *pvParameters) {
 
             // Handle release events
             button_pressed = true;
+
+            // Save current Field data to settings structure
+            update_run_settings_field(press_count, tick_count);
+
             press_count++;
             
             // Trigger UI to update
