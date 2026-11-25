@@ -49,7 +49,7 @@ void ttp223_task(void *pvParameters) {
             
             // Trigger UI to update
             update_field_cb();
-
+            
             is_latched = false;   
         }
 

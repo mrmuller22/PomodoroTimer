@@ -40,17 +40,22 @@ void UI_Init() {
 void update_field_cb(void) {
     current_field = get_current_settings_field();
 
+    // Obtain the defaults of the current field
+    const field_limits_t *limits = settings_get_limits(current_field);
+
+    // Loop through tick outline and clear
+    for (int i = 0; i < OUTLINE_COUNT; i++) {
+        lv_obj_add_flag(objects.tick_outline[i], LV_OBJ_FLAG_HIDDEN);
+    }
+
     switch (current_field) {
+        
         case 0:
-
-        case 1:
-
-            // Obtain the defaults of the current field
-            const field_limits_t *limits = settings_get_limits(current_field);
+            // Work Duration Case
 
             // Looping through ticks and coloring in default ticks
             for (int i = 0; i < TICK_COUNT; i++) {
-                if (i <= (limits->def - 1)) {
+                if (i <= (limits->def / limits->step) - 1) {
                     lv_obj_set_style_line_color(objects.ticks[i], lv_color_hex(0xFF4D00), LV_PART_MAIN);
                 }
 
@@ -60,13 +65,67 @@ void update_field_cb(void) {
             }
 
             // Updating the Label
-            lv_label_set_text_fmt(objects.timer_label, "%02d", limits->def);
+            lv_label_set_text_fmt(objects.timer_label, k_label_fmt[current_field], limits->def);
+            break;
+
+        case 1:
+            // Interval Number Case
+
+            // Looping through ticks and coloring in default ticks
+            for (int i = 0; i < TICK_COUNT; i++) {
+                if (i <= (limits->def / limits->step) - 1) {
+                    lv_obj_set_style_line_color(objects.ticks[i], lv_color_hex(0xFF4D00), LV_PART_MAIN);
+                }
+
+                else {
+                    lv_obj_set_style_line_color(objects.ticks[i], lv_color_hex(0x333333), LV_PART_MAIN);
+                }
+            }
+
+            // Updating the Label
+            lv_label_set_text_fmt(objects.timer_label, k_label_fmt[current_field], limits->def);
+            break;
 
         case 2:
+            // Short Break Duration Case 
+
+            // Looping through ticks and coloring in default ticks
+            for (int i = 0; i < TICK_COUNT; i++) {
+                if (i <= (limits->def / limits->step) - 1) {
+                    lv_obj_set_style_line_color(objects.ticks[i], lv_color_hex(0x008000), LV_PART_MAIN);
+                }
+
+                else {
+                    lv_obj_set_style_line_color(objects.ticks[i], lv_color_hex(0x333333), LV_PART_MAIN);
+                }
+            }
+
+            // Updating the Label
+            lv_label_set_text_fmt(objects.timer_label, k_label_fmt[current_field], limits->def);
+            break;
+            
 
         case 3:
+            // Long Break Duration Case
+            ESP_LOGI("UI", "Press Count: %d", press_count);
+            // Looping through ticks and coloring in default ticks
+            for (int i = 0; i < TICK_COUNT; i++) {
+                if (i <= (limits->def / limits->step) - 1) {
+                    lv_obj_set_style_line_color(objects.ticks[i], lv_color_hex(0x008000), LV_PART_MAIN);
+                }
+
+                else {
+                    lv_obj_set_style_line_color(objects.ticks[i], lv_color_hex(0x333333), LV_PART_MAIN);
+                }
+            }
+
+            // Updating the Label
+            lv_label_set_text_fmt(objects.timer_label, k_label_fmt[current_field], limits->def);
+            break;
 
     }
+
+    tick_count = 0;
 }
 
 // void update_tick_cb(void *user_data) {
@@ -154,8 +213,15 @@ void update_tick_cb(void *user_data) {
 
     // Looping through Tick and Updating BG color
     for(int i = 0; i < TICK_COUNT; i++) {
-        lv_obj_set_style_line_color(objects.ticks[i], 
+        // Color time fields red and rest fields green
+        if (press_count == 0 || press_count == 1) {
+            lv_obj_set_style_line_color(objects.ticks[i], 
             lv_color_hex(i <= tick ? 0xFF4D00 : 0x333333), LV_PART_MAIN);
+        }
+        else {
+            lv_obj_set_style_line_color(objects.ticks[i], 
+            lv_color_hex(i <= tick ? 0x008000 : 0x333333), LV_PART_MAIN);
+        }
     }
 
     // Updating the tick outline if necessary

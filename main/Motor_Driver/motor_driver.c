@@ -78,9 +78,9 @@ void encoder_task(void *pvParameters) {
         // Getting the limits of the selection
         current_field = get_current_settings_field();
         const field_limits_t *limits = settings_get_limits(current_field);
-        int max_tick = (limits->max / 5) - 1;
-        int min_tick = (limits->min / 5) - 1;
-        int def_tick = (limits->def / 5) - 1;
+        int max_tick = (limits->max / limits->step) - 1;
+        int min_tick = (limits->min / limits->step) - 1;
+        int def_tick = (limits->def / limits->step) - 1;
 
         // Blocks until a CW or CCW turn occurs (0% CPU usage while idle)
         if (xQueueReceive(encoder_queue, &dir, portMAX_DELAY)) {
