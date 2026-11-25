@@ -77,10 +77,11 @@ void update_run_settings_field(int field, int tick_count) {\
 
     *settings_field = field_data;
 
-    ESP_LOGI(TAG, "------------ Current Setting Fields ------------");
-    ESP_LOGI(TAG, "Work Duration: %02d:00", timer_settings.work_duration);
-    ESP_LOGI(TAG, "Intervals: %02d", timer_settings.intervals);
-    ESP_LOGI(TAG, "Short Break Duration: %02d:00", timer_settings.short_break_duration);
-    ESP_LOGI(TAG, "Long Break Duration: %02d:00", timer_settings.long_break_duration);
-    ESP_LOGI(TAG, "------------------------------------------------");
+    // Log output to verify settings change
+    // ESP_LOGI(TAG, "------------ Current Setting Fields ------------");
+    // ESP_LOGI(TAG, "Work Duration: %02d:00", timer_settings.work_duration);
+    // ESP_LOGI(TAG, "Intervals: %02d", timer_settings.intervals);
+    // ESP_LOGI(TAG, "Short Break Duration: %02d:00", timer_settings.short_break_duration);
+    // ESP_LOGI(TAG, "Long Break Duration: %02d:00", timer_settings.long_break_duration);
+    // ESP_LOGI(TAG, "------------------------------------------------");
 }
