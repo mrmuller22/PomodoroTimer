@@ -4,6 +4,7 @@
 #include "driver/gpio.h"
 #include "esp_log.h"
 #include "settings.h"
+#include "app_state.h"
 
 #include "motor_driver.h"
 #include "UI/ui.h"
@@ -17,23 +18,25 @@ static int last_tick;
 bool update_ui = false;
 
 static void IRAM_ATTR encoder_isr_handler(void *arg) {
-    static uint8_t old_AB = 3; // Assumes idle HIGH (0b11)
-    static int8_t step_accum = 0;
+    if (current_app_state == STATE_SELECTION) {
+        static uint8_t old_AB = 3; // Assumes idle HIGH (0b11)
+        static int8_t step_accum = 0;
 
-    old_AB <<= 2;
-    uint8_t current_state = (gpio_get_level(ROTARY_CLK_PIN) << 1) | gpio_get_level(ROTARY_DT_PIN);
-    old_AB |= (current_state & 0x03);
+        old_AB <<= 2;
+        uint8_t current_state = (gpio_get_level(ROTARY_CLK_PIN) << 1) | gpio_get_level(ROTARY_DT_PIN);
+        old_AB |= (current_state & 0x03);
 
-    step_accum += enc_states[(old_AB & 0x0f)];
+        step_accum += enc_states[(old_AB & 0x0f)];
 
-    if (step_accum >= STEPS_PER_DETENT) {
-        step_accum = 0;
-        encoder_dir_t dir = ENC_DIR_CCW;
-        xQueueSendFromISR(encoder_queue, &dir, NULL);
-    } else if (step_accum <= -STEPS_PER_DETENT) {
-        step_accum = 0;
-        encoder_dir_t dir = ENC_DIR_CW;
-        xQueueSendFromISR(encoder_queue, &dir, NULL);
+        if (step_accum >= STEPS_PER_DETENT) {
+            step_accum = 0;
+            encoder_dir_t dir = ENC_DIR_CCW;
+            xQueueSendFromISR(encoder_queue, &dir, NULL);
+        } else if (step_accum <= -STEPS_PER_DETENT) {
+            step_accum = 0;
+            encoder_dir_t dir = ENC_DIR_CW;
+            xQueueSendFromISR(encoder_queue, &dir, NULL);
+        }
     }
 }
 
@@ -73,7 +76,7 @@ void encoder_task(void *pvParameters) {
     int32_t cw_turns = 0;
     int32_t ccw_turns= 0;
 
-    while (1) {
+    while (current_app_state == STATE_SELECTION) {
 
         // Getting the limits of the selection
         current_field = get_current_settings_field();

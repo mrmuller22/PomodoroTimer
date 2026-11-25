@@ -3,6 +3,7 @@
 #include "esp_log.h"
 #include "TTP223_Driver/TTP223_Driver.h"
 #include "settings.h"
+#include "app_state.h"
 
 static const char *TAG = "SETTINGS";
 
@@ -36,12 +37,8 @@ void settings_load_defaults(timer_settings_t *s) {
 }
 
 uint8_t get_current_settings_field(void) {
-    if (press_count <= 3) {
-        ESP_LOGI(TAG, "Press Count: %u", press_count);
-        return press_count;
-    }
-
-    return -1;
+    ESP_LOGI(TAG, "Current s_field: %d", s_field);
+    return s_field;
 }
 
 void update_run_settings_field(int field, int tick_count) {\

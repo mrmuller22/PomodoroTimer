@@ -2,34 +2,158 @@
 #include <time.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "esp_timer.h"
 
+#include "motor_driver.h"
+#include "ui.h"
+#include "settings.h"
 #include "esp_log.h"
 
 static const char *TAG = "APP_STATES";
+static QueueHandle_t s_evt_queue;
 
-static volatile app_state_t current_state = STATE_SELECTION;
+static volatile app_state_t current_app_state = STATE_SELECTION;
+setting_field_t s_field = SEL_WORK_DURATION;
 static volatile uint16_t s_remaining_sec;
+timer_settings_t s_settings = NULL; 
+
+void change_app_state(app_state_t next) {
+    if (next == current_app_state) return;
+
+    // Optional exit code for the leaving state
+    switch (current_app_state) {
+        case STATE_SELECTION: 
+            break;
+
+        case STATE_RUNNING:
+            break;
+
+        case STATE_PAUSED:
+            break;
+
+        case STATE_BREAK:
+            break;
+
+        case STATE_DONE:
+            break;
+
+        default: break;
+    }
+
+    current_app_state = next;
+
+    switch (current_app_state) {
+        case STATE_SELECTION: 
+            break;
+
+        case STATE_RUNNING:
+            s_settings = timer_settings;
+
+            s_remaining_sec = timer_settings.work_duration * 60;
+
+            // Update lvgl Ticks to reflect remaining time
+
+            ESP_LOGI("state", "Changed App State");
+            break;
+
+        case STATE_PAUSED:
+            break;
+
+        case STATE_BREAK:
+            break;
+
+        case STATE_DONE:
+            break;
+
+        default: break;
+    }
+}
+
+static void state_task(void *arg) {
+    ESP_LOGI("state", "Started State Machine Thread");
+    app_event_t evt;
+    for (;;) {
+        // Wait for an event; while in RUNNING or BREAK, wake every second to count down
+        TickType_t wait = (current_app_state == STATE_RUNNING || current_app_state == STATE_BREAK)
+                              ? pdMS_TO_TICKS(1000) : portMAX_DELAY;
+
+        ESP_LOGI("state", "waiting, current state: %d", current_app_state);
+        if (xQueueReceive(s_evt_queue, &evt, wait) == pdTRUE) {
+            ESP_LOGI("state", "Event evt: %d", evt);
+            handle_event(evt);          // your switch (s_state) { ... }
+        } else {
+            ESP_LOGI("state", "TIMEOUT");
+            tick_seconds();              // timeout = one second passed
+        }
+    }
+}
+
+void app_state_init(void) {
+    s_evt_queue = xQueueCreate(10, sizeof(app_event_t));
+    xTaskCreate(state_task, "State Machine", 4096, NULL, 3, NULL);
+}
+
+void app_post_event(app_event_t evt) {
+    xQueueSend(s_evt_queue, &evt, 0);
+}
+
+static void handle_event(app_event_t evt) {
+    switch (evt) {
+        case EVT_ENCODER_CHANGED:
+            // Encoder Change Event
+            break;
+
+        case EVT_BUTTON_RELEASE:
+            // Button Release Event
+
+            if (current_app_state == STATE_SELECTION){
+                // Save Current Field Value
+                update_run_settings_field(s_field, tick_count);
+                // Increment the field
+                if (s_field < SEL_COUNT - 1) {
+                    s_field++;
+
+                    // Reset Encoder Baseline and change UI
+                    update_field_cb();
+                    tick_count = 0;
+                } 
+
+                else {
+                    s_field = SEL_WORK_DURATION;
+                    change_app_state(STATE_RUNNING);
+                }
+            }
+
+            break;
+
+        case EVT_TIMER_EXPIRED:
+            // Timer Expired Event
+            break;
+    }
+    ESP_LOGI(TAG, "Event: %d in State: %d", evt, current_app_state);
+}
 
 uint16_t app_get_remaining(void) {
     return s_remaining_sec;
 }
 
-void countdown(int time) {
+void tick_seconds() {
 
-    int minutes = time;
-    int total_seconds = minutes * 60;
-
-    while (total_seconds > 0) {
-        int remaining_mins = (total_seconds / 60);
-        int remaining_secs = (total_seconds % 60);
-
-        ESP_LOGI(TAG, "Time Remaining: %02d:%02d", remaining_mins, remaining_secs);
+    if (s_remaining_sec > 0) {
+        int remaining_mins = (s_remaining_sec / 60);
+        int remaining_secs = (s_remaining_sec % 60);
 
         // Updated LVGL Label with remaining time variables
-        s_remaining_sec = total_seconds;
+        update_time_lbl_cb();
 
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        // Update LVGL Ticks with remaining time
 
-        total_seconds--;
+        s_remaining_sec--;
+    }
+
+    if (s_remaining_sec == 0) {
+        ESP_LOGI(TAG, "Timer Completed");
+        // Change Current State to Break
+        //change_app_state(STATE_BREAK);
     }
 }

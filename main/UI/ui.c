@@ -1,10 +1,11 @@
 #include "ui.h"
 #include "screen.h"
-#include "app_state.h"
+#include "State_Machine/app_state.h"
 #include "motor_driver.h"
 #include "settings.h"
 #include "Settings/settings.h"
 #include "TTP223_Driver/TTP223_Driver.h"
+#include "esp_timer.h"
 
 #include "esp_log.h"
 // #include "actions.h"
@@ -107,7 +108,7 @@ void update_field_cb(void) {
 
         case 3:
             // Long Break Duration Case
-            ESP_LOGI("UI", "Press Count: %d", press_count);
+
             // Looping through ticks and coloring in default ticks
             for (int i = 0; i < TICK_COUNT; i++) {
                 if (i <= (limits->def / limits->step) - 1) {
@@ -122,10 +123,7 @@ void update_field_cb(void) {
             // Updating the Label
             lv_label_set_text_fmt(objects.timer_label, k_label_fmt[current_field], limits->def);
             break;
-
     }
-
-    tick_count = 0;
 }
 
 // void update_tick_cb(void *user_data) {
@@ -214,7 +212,7 @@ void update_tick_cb(void *user_data) {
     // Looping through Tick and Updating BG color
     for(int i = 0; i < TICK_COUNT; i++) {
         // Color time fields red and rest fields green
-        if (press_count == 0 || press_count == 1) {
+        if (s_field == 0 || s_field == 1) {
             lv_obj_set_style_line_color(objects.ticks[i], 
             lv_color_hex(i <= tick ? 0xFF4D00 : 0x333333), LV_PART_MAIN);
         }
@@ -245,8 +243,23 @@ void update_time_lbl_cb() {
     uint16_t remaining_time = app_get_remaining();
 
     if (remaining_time != last) {
-        last = remaining_time;
-
         lv_label_set_text_fmt(objects.timer_label, "%02d:%02d", remaining_time / 60, remaining_time % 60);
+    
+        last = remaining_time;
+    }
+}
+
+void update_countdown_ticks() {
+    // Get the remaining seconds
+    uint16_t remaining_time = app_get_remaining();
+
+    int lit = (remaining_time % 60 + s_settings.def * 60 - 1) / (s_settings * 60);
+    static int last_lit = -1;
+    if(lit == last_lit) return;
+    last_lit = lit;
+
+    for (int i = 0; i < TICK_COUNT; i++) {
+        lv_obj_set_style_line_color(objects.ticks[i], 
+            lv_color_hex(i <= lit ? 0xFF4D00 : 0x333333), LV_PART_MAIN);
     }
 }

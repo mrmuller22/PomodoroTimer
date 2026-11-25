@@ -31,6 +31,7 @@ static const char *k_label_fmt[SEL_COUNT] = {
 
 extern timer_settings_t timer_settings;
 
+extern setting_field_t s_field;
 extern volatile bool timer_paused;
 extern volatile bool timer_active;
 extern volatile uint8_t current_field;

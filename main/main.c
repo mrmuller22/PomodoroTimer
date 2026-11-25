@@ -6,6 +6,7 @@
 #include "LCD_Driver/ST77916.h"
 #include "TTP223_Driver/TTP223_Driver.h"
 #include "Motor_Driver/motor_driver.h"
+#include "app_state.h"
 
 void app_main(void)
 {
@@ -24,6 +25,9 @@ void app_main(void)
         TTP223_TASK_PRIORITY,
         NULL
     );
+
+    // Intializing State Machine Thread
+    app_state_init();
 
 
     // Main loop for main task

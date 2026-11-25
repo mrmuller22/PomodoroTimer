@@ -8,10 +8,6 @@
 
 #include "esp_log.h"
 
-static const char *TAG = "ui";
-
-
-
 static lv_point_precise_t tick_points[TICK_COUNT][2];
 // lv_obj_t *ticks[TICK_COUNT];
 
@@ -72,8 +68,6 @@ void create_screen_timer_screen() {
                     lv_obj_set_style_line_rounded(objects.tick_outline[i], true, LV_PART_MAIN);
                     lv_obj_set_style_line_color(objects.tick_outline[i], lv_color_hex(0xFFFFFF), LV_PART_MAIN);
                     lv_obj_add_flag(objects.tick_outline[i], LV_OBJ_FLAG_HIDDEN);
-
-                    ESP_LOGI(TAG, "--- Tick Outline Created with outline of: White");
                 }
 
                 // Create line widget
