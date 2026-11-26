@@ -14,8 +14,10 @@ static QueueHandle_t s_evt_queue;
 
 static volatile app_state_t current_app_state = STATE_SELECTION;
 setting_field_t s_field = SEL_WORK_DURATION;
-static volatile uint16_t s_remaining_sec;
-timer_settings_t s_settings = NULL; 
+const field_limits_t *s_limits;
+static volatile int16_t s_remaining_sec;
+
+timer_settings_t s_settings;
 
 void change_app_state(app_state_t next) {
     if (next == current_app_state) return;
@@ -23,15 +25,25 @@ void change_app_state(app_state_t next) {
     // Optional exit code for the leaving state
     switch (current_app_state) {
         case STATE_SELECTION: 
+            timer_active = true;
             break;
 
         case STATE_RUNNING:
+            if (next == STATE_BREAK) {
+                s_field = 2;
+            }
+            
             break;
 
         case STATE_PAUSED:
+            timer_paused = false;
             break;
 
         case STATE_BREAK:
+            // if current interval is less than settings interval
+            // set back to running state
+
+            
             break;
 
         case STATE_DONE:
@@ -49,17 +61,27 @@ void change_app_state(app_state_t next) {
         case STATE_RUNNING:
             s_settings = timer_settings;
 
-            s_remaining_sec = timer_settings.work_duration * 60;
+            s_remaining_sec = s_settings.work_duration * 60;
 
+            s_limits = settings_get_limits(s_field);
             // Update lvgl Ticks to reflect remaining time
+            update_countdown_ticks(s_limits->step);
 
             ESP_LOGI("state", "Changed App State");
             break;
 
         case STATE_PAUSED:
+            timer_paused = true;
+            ESP_LOGI("state", "WAITING FOR BUTTON PRESS TO RESUME...");
             break;
 
         case STATE_BREAK:
+            s_remaining_sec = s_settings.short_break_duration * 60;
+
+            s_limits = settings_get_limits(s_field);
+
+            // Update lvgl Ticks to reflect remaining time
+            update_countdown_ticks(s_limits->step);
             break;
 
         case STATE_DONE:
@@ -75,7 +97,7 @@ static void state_task(void *arg) {
     for (;;) {
         // Wait for an event; while in RUNNING or BREAK, wake every second to count down
         TickType_t wait = (current_app_state == STATE_RUNNING || current_app_state == STATE_BREAK)
-                              ? pdMS_TO_TICKS(1000) : portMAX_DELAY;
+                              ? pdMS_TO_TICKS(1000) : portMAX_DELAY; // Changed tick from 1000 for testing purpose
 
         ESP_LOGI("state", "waiting, current state: %d", current_app_state);
         if (xQueueReceive(s_evt_queue, &evt, wait) == pdTRUE) {
@@ -121,7 +143,19 @@ static void handle_event(app_event_t evt) {
                 else {
                     s_field = SEL_WORK_DURATION;
                     change_app_state(STATE_RUNNING);
+                    break;
                 }
+            }
+
+            if (current_app_state == STATE_RUNNING) {
+                if (!timer_paused) {
+                    change_app_state(STATE_PAUSED);
+                }
+
+                if (timer_paused) {
+                    change_app_state(STATE_RUNNING);
+                }
+                
             }
 
             break;
@@ -133,27 +167,27 @@ static void handle_event(app_event_t evt) {
     ESP_LOGI(TAG, "Event: %d in State: %d", evt, current_app_state);
 }
 
-uint16_t app_get_remaining(void) {
+int16_t app_get_remaining(void) {
     return s_remaining_sec;
 }
 
 void tick_seconds() {
-
-    if (s_remaining_sec > 0) {
-        int remaining_mins = (s_remaining_sec / 60);
-        int remaining_secs = (s_remaining_sec % 60);
+    
+    if (s_remaining_sec >= 0) {
+        // int remaining_mins = (s_remaining_sec / 60);
+        // int remaining_secs = (s_remaining_sec % 60);
 
         // Updated LVGL Label with remaining time variables
         update_time_lbl_cb();
 
-        // Update LVGL Ticks with remaining time
+        update_countdown_ticks(s_limits->step);
 
         s_remaining_sec--;
     }
 
-    if (s_remaining_sec == 0) {
+    if (s_remaining_sec < 0) {
         ESP_LOGI(TAG, "Timer Completed");
         // Change Current State to Break
-        //change_app_state(STATE_BREAK);
+        change_app_state(STATE_BREAK);
     }
 }

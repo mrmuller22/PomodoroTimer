@@ -21,5 +21,6 @@ void loadScreen(enum ScreensEnum screenId);
 void update_field_cb(void);
 void update_tick_cb(void *user_data);
 void update_time_lbl_cb();
+void update_countdown_ticks(uint8_t step);
 
 #endif /*UI_H*/

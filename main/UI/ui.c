@@ -240,7 +240,7 @@ void update_tick_cb(void *user_data) {
 }
 
 void update_time_lbl_cb() {
-    uint16_t remaining_time = app_get_remaining();
+    int16_t remaining_time = app_get_remaining();
 
     if (remaining_time != last) {
         lv_label_set_text_fmt(objects.timer_label, "%02d:%02d", remaining_time / 60, remaining_time % 60);
@@ -249,17 +249,47 @@ void update_time_lbl_cb() {
     }
 }
 
-void update_countdown_ticks() {
-    // Get the remaining seconds
-    uint16_t remaining_time = app_get_remaining();
+void update_countdown_ticks(uint8_t step) {
+    // UI Currently does not decrement outlines if there are any...
 
-    int lit = (remaining_time % 60 + s_settings.def * 60 - 1) / (s_settings * 60);
+    int chunk = step * 60; // Seconds per Tick
+
+    // Get the remaining seconds
+    int16_t remaining_time = app_get_remaining();
+    ESP_LOGI("UI", "Remaing time in Min: %02d", remaining_time / 60);
+
+    int lit = (remaining_time + chunk - 1) / chunk;
+    
+    ESP_LOGI("UI", "The highest postion Tick: %d", lit);
     static int last_lit = -1;
     if(lit == last_lit) return;
     last_lit = lit;
 
+    // Checking if Outlines need to show
+    int wrapped = lit - TICK_COUNT;
+
+
+    if (remaining_time > TICK_COUNT * 5) {
+        for (int j = 0; j < OUTLINE_COUNT; j++) {
+            if (j < wrapped) {
+                lv_obj_remove_flag(objects.tick_outline[j], LV_OBJ_FLAG_HIDDEN);
+            }
+
+            else {
+                lv_obj_add_flag(objects.tick_outline[j], LV_OBJ_FLAG_HIDDEN);
+            }
+        }
+    }
+
     for (int i = 0; i < TICK_COUNT; i++) {
-        lv_obj_set_style_line_color(objects.ticks[i], 
-            lv_color_hex(i <= lit ? 0xFF4D00 : 0x333333), LV_PART_MAIN);
+        if (s_field == 0) {
+                lv_obj_set_style_line_color(objects.ticks[i], 
+                    lv_color_hex(i < lit ? 0xFF4D00 : 0x333333), LV_PART_MAIN);
+        }
+        
+        if (s_field == 2 || s_field == 3) {
+            lv_obj_set_style_line_color(objects.ticks[i], 
+                lv_color_hex(i < lit ? 0x008000 : 0x333333), LV_PART_MAIN);
+        }
     }
 }

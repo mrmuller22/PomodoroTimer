@@ -2,6 +2,7 @@
 #define APP_STATE_H
 
 #include <stdio.h>
+#include "settings.h"
 
 
 typedef enum {
@@ -25,7 +26,7 @@ void change_app_state(app_state_t next);
 void app_post_event(app_event_t evt);
 void app_state_init(void);
 static void handle_event(app_event_t evt);
-uint16_t app_get_remaining(void);
+int16_t app_get_remaining(void);
 void tick_seconds();
 
 #endif
