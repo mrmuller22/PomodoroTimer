@@ -33,9 +33,13 @@ void change_app_state(app_state_t next) {
                 s_field = 2;
             }
             
+            // if (next == STATE_PAUSED) {
+            //     timer_active = false;
+            // }
             break;
 
         case STATE_PAUSED:
+            ESP_LOGI("state", "Leaving Pause State, turning timer pause to false");
             timer_paused = false;
             break;
 
@@ -65,6 +69,8 @@ void change_app_state(app_state_t next) {
 
             s_limits = settings_get_limits(s_field);
             // Update lvgl Ticks to reflect remaining time
+            
+            update_time_lbl_cb();
             update_countdown_ticks(s_limits->step);
 
             ESP_LOGI("state", "Changed App State");
@@ -148,14 +154,21 @@ static void handle_event(app_event_t evt) {
             }
 
             if (current_app_state == STATE_RUNNING) {
-                if (!timer_paused) {
+                if (!timer_paused && timer_active) {
+                    ESP_LOGI("state", "Current Timer State: %u, Current Timer Pause: %u", timer_active, timer_paused);
                     change_app_state(STATE_PAUSED);
                 }
+                break;
+            }
 
-                if (timer_paused) {
+            else if (current_app_state == STATE_PAUSED) {
+                ESP_LOGI("state", "In Paused State Button Pressed Detected...");
+                ESP_LOGI("state", "Current Timer State: %u, Current Timer Pause: %u", timer_active, timer_paused);
+                if (timer_paused && !timer_active) {
+                    ESP_LOGI("state", "Current Timer State: %u, Current Timer Pause: %u", timer_active, timer_paused);
+                    ESP_LOGI("state", "Current State: ", current_app_state);
                     change_app_state(STATE_RUNNING);
                 }
-                
             }
 
             break;
