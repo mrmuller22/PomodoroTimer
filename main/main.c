@@ -7,12 +7,15 @@
 #include "TTP223_Driver/TTP223_Driver.h"
 #include "Motor_Driver/motor_driver.h"
 #include "app_state.h"
+#include "Buzzer/buzzer.h"
 
 void app_main(void)
 {
     LCD_Init();
     LVGL_Init();
     UI_Init();
+
+    buzzer_init();
 
     encoder_init();
 

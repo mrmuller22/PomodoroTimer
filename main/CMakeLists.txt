@@ -3,6 +3,7 @@ idf_component_register(
                         #     "main.c"
 
                         SRC_DIRS 
+                            "./Buzzer"
                             "./LCD_Driver/esp_lcd_st77916"
                             "./LCD_Driver"
                             "./LVGL_Driver"
@@ -14,6 +15,7 @@ idf_component_register(
                             "."
                             
                         INCLUDE_DIRS 
+                            "./Buzzer"
                             "./LCD_Driver/esp_lcd_st77916"
                             "./LCD_Driver"
                             "./LVGL_Driver"

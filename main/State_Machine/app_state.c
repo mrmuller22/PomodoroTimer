@@ -7,6 +7,7 @@
 #include "motor_driver.h"
 #include "ui.h"
 #include "settings.h"
+#include "Buzzer/buzzer.h"
 #include "esp_log.h"
 
 static const char *TAG = "APP_STATES";
@@ -37,6 +38,7 @@ void change_app_state(app_state_t next) {
         case STATE_RUNNING:
             if (next == STATE_BREAK) {
                 s_field = 2;
+                buzzer_beep(50, 50, 1);
             }
             
             if (next == STATE_PAUSED) {
@@ -57,13 +59,14 @@ void change_app_state(app_state_t next) {
                 s_field = 0;
                 s_remaining_sec = s_settings.work_duration * 60;
             }
-
+            buzzer_beep(50, 50, 2);
             current_interval++;
 
             
             break;
 
         case STATE_DONE:
+            buzzer_beep(100, 50, 3);
             break;
 
         default: break;
@@ -183,10 +186,6 @@ static void handle_event(app_event_t evt) {
                 break;
             }
 
-            if (current_app_state == STATE_BREAK) {
-                s_remaining_sec = 0;
-            }
-
             else if (current_app_state == STATE_PAUSED) {
                 ESP_LOGI("state", "In Paused State Button Pressed Detected...");
                 ESP_LOGI("state", "Current Timer State: %u, Current Timer Pause: %u", timer_active, timer_paused);
@@ -204,9 +203,9 @@ static void handle_event(app_event_t evt) {
             button_press_count++;
 
             if (button_press_count == 80) {
-                lv_lock();
-                start_flashes();
-                lv_unlock();
+                // lv_lock();
+                // start_flashes();
+                // lv_unlock();
 
                 s_remaining_sec = 0;
             }
