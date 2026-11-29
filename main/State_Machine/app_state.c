@@ -26,6 +26,12 @@ void change_app_state(app_state_t next) {
     switch (current_app_state) {
         case STATE_SELECTION: 
             timer_active = true;
+
+            s_settings = timer_settings;
+
+            s_remaining_sec = s_settings.work_duration * 60;
+
+            s_limits = settings_get_limits(s_field);
             break;
 
         case STATE_RUNNING:
@@ -33,19 +39,26 @@ void change_app_state(app_state_t next) {
                 s_field = 2;
             }
             
-            // if (next == STATE_PAUSED) {
-            //     timer_active = false;
-            // }
+            if (next == STATE_PAUSED) {
+                timer_active = false;
+            }
             break;
 
         case STATE_PAUSED:
             ESP_LOGI("state", "Leaving Pause State, turning timer pause to false");
             timer_paused = false;
+            timer_active = true;
             break;
 
         case STATE_BREAK:
             // if current interval is less than settings interval
             // set back to running state
+            if (next == STATE_RUNNING) {
+                s_field = 0;
+                s_remaining_sec = s_settings.work_duration * 60;
+            }
+
+            current_interval++;
 
             
             break;
@@ -60,14 +73,13 @@ void change_app_state(app_state_t next) {
 
     switch (current_app_state) {
         case STATE_SELECTION: 
+            s_field = 0;
+            lv_async_call(update_tick_cb, NULL);
+
             break;
 
         case STATE_RUNNING:
-            s_settings = timer_settings;
-
-            s_remaining_sec = s_settings.work_duration * 60;
-
-            s_limits = settings_get_limits(s_field);
+            
             // Update lvgl Ticks to reflect remaining time
             
             update_time_lbl_cb();
@@ -82,7 +94,13 @@ void change_app_state(app_state_t next) {
             break;
 
         case STATE_BREAK:
-            s_remaining_sec = s_settings.short_break_duration * 60;
+            if (current_interval < s_settings.intervals - 1) {
+                s_remaining_sec = s_settings.short_break_duration * 60;
+            }
+            
+            else {
+                s_remaining_sec = s_settings.long_break_duration * 60;
+            }
 
             s_limits = settings_get_limits(s_field);
 
@@ -91,6 +109,10 @@ void change_app_state(app_state_t next) {
             break;
 
         case STATE_DONE:
+            // Reset all variables
+
+            // Change state back to selection
+            change_app_state(STATE_SELECTION);
             break;
 
         default: break;
@@ -103,7 +125,7 @@ static void state_task(void *arg) {
     for (;;) {
         // Wait for an event; while in RUNNING or BREAK, wake every second to count down
         TickType_t wait = (current_app_state == STATE_RUNNING || current_app_state == STATE_BREAK)
-                              ? pdMS_TO_TICKS(1000) : portMAX_DELAY; // Changed tick from 1000 for testing purpose
+                              ? pdMS_TO_TICKS(100) : portMAX_DELAY; // Changed tick from 1000 for testing purpose
 
         ESP_LOGI("state", "waiting, current state: %d", current_app_state);
         if (xQueueReceive(s_evt_queue, &evt, wait) == pdTRUE) {
@@ -161,6 +183,10 @@ static void handle_event(app_event_t evt) {
                 break;
             }
 
+            if (current_app_state == STATE_BREAK) {
+                s_remaining_sec = 0;
+            }
+
             else if (current_app_state == STATE_PAUSED) {
                 ESP_LOGI("state", "In Paused State Button Pressed Detected...");
                 ESP_LOGI("state", "Current Timer State: %u, Current Timer Pause: %u", timer_active, timer_paused);
@@ -198,9 +224,19 @@ void tick_seconds() {
         s_remaining_sec--;
     }
 
-    if (s_remaining_sec < 0) {
-        ESP_LOGI(TAG, "Timer Completed");
+    if (s_remaining_sec < 0 && current_app_state == STATE_RUNNING) {
+        ESP_LOGI(TAG, "Work Completed, changing to break");
         // Change Current State to Break
         change_app_state(STATE_BREAK);
+    }
+
+    if (s_remaining_sec < 0 && current_app_state == STATE_BREAK && current_interval < s_settings.intervals - 1) {
+        ESP_LOGI(TAG, "Break Completed, Changing State to running");
+        change_app_state(STATE_RUNNING);
+    }
+
+    if (s_remaining_sec < 0 && current_interval == s_settings.intervals - 1) {
+        ESP_LOGI(TAG, "Timer Finished");
+        change_app_state(STATE_DONE);
     }
 }
