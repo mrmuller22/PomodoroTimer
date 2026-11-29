@@ -183,10 +183,6 @@ static void handle_event(app_event_t evt) {
                 break;
             }
 
-            if (current_app_state == STATE_BREAK) {
-                s_remaining_sec = 0;
-            }
-
             else if (current_app_state == STATE_PAUSED) {
                 ESP_LOGI("state", "In Paused State Button Pressed Detected...");
                 ESP_LOGI("state", "Current Timer State: %u, Current Timer Pause: %u", timer_active, timer_paused);
@@ -195,6 +191,20 @@ static void handle_event(app_event_t evt) {
                     ESP_LOGI("state", "Current State: ", current_app_state);
                     change_app_state(STATE_RUNNING);
                 }
+            }
+
+            break;
+        
+        case EVT_BUTTON_HELD:
+
+            button_press_count++;
+
+            if (button_press_count == 80) {
+                lv_lock();
+                start_flashes();
+                lv_unlock();
+
+                s_remaining_sec = 0;
             }
 
             break;

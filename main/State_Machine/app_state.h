@@ -16,6 +16,7 @@ typedef enum {
 typedef enum {
     EVT_ENCODER_CHANGED,
     EVT_BUTTON_RELEASE,
+    EVT_BUTTON_HELD,
     EVT_TIMER_EXPIRED
 } app_event_t;
 

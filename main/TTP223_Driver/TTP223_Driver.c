@@ -47,35 +47,16 @@ void ttp223_task(void *pvParameters) {
 
             // Handle release events
             button_pressed = true;
-            
-            // if (press_count < 4) {
-            //     // Save current Field data to settings structure
-            //     update_run_settings_field(press_count, tick_count);
-
-            //     press_count++;
-
-            //     // Trigger UI to update
-            //     update_field_cb();
-            // }
-
-            // else {
-            //     press_count++;
-            // }
 
             app_post_event(EVT_BUTTON_RELEASE);
 
-            // // Update App State when press count equals 4 or button has been pressed from pause
-            // if ((press_count == 4) || (press_count > 4 && current_app_state == STATE_PAUSED && (press_count % 2 == 0))) {
-            //     ESP_LOGI(TAG, "Starting Timer");
-            //     change_app_state(STATE_RUNNING);
-            // }
-
-            // // Changing Current App State to Paused
-            // if (press_count > 4 && current_app_state == STATE_RUNNING && (press_count % 2 == 1)) {
-            //     change_app_state(STATE_PAUSED);
-            // }
 
             is_latched = false;   
+        }
+
+        if (current_state == 1 && is_latched) {
+            ESP_LOGI(TAG, "Button Held...");
+            app_post_event(EVT_BUTTON_HELD);
         }
 
         // Software Debounce

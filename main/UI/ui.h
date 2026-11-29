@@ -13,6 +13,7 @@ extern volatile bool timer_paused;
 extern volatile int tick_count;
 extern volatile uint8_t current_field;
 
+static int s_flashes_left;
 
 void UI_Init();
 void ui_tick();
@@ -22,5 +23,7 @@ void update_field_cb(void);
 void update_tick_cb(void *user_data);
 void update_time_lbl_cb();
 void update_countdown_ticks(uint8_t step);
+void flash_tick_cb(lv_timer_t *t);
+void start_flashes(void);
 
 #endif /*UI_H*/

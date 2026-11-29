@@ -293,3 +293,21 @@ void update_countdown_ticks(uint8_t step) {
         }
     }
 }
+
+void flash_tick_cb(lv_timer_t *t) {
+    bool on = (s_flashes_left % 2) == 0;
+
+    for (int i = 0; i < TICK_COUNT; i++) {
+        lv_obj_set_style_line_color(objects.ticks[i], 
+            lv_color_hex(on ? 0xFFFFFF : 0x333333), LV_PART_MAIN);
+    }
+
+    if (--s_flashes_left <= 0) {
+        lv_timer_delete(t);
+    }
+}
+
+void start_flashes(void) {
+    s_flashes_left = 10;
+    lv_timer_create(flash_tick_cb, 200, NULL);
+}
