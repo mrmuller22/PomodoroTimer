@@ -66,7 +66,7 @@ void change_app_state(app_state_t next) {
             break;
 
         case STATE_DONE:
-            buzzer_beep(100, 50, 3);
+            
             break;
 
         default: break;
@@ -112,7 +112,14 @@ void change_app_state(app_state_t next) {
             break;
 
         case STATE_DONE:
+            // Playing ending chime
+            buzzer_beep(100, 50, 3);
+
             // Reset all variables
+            timer_active = false;
+            timer_paused = false;
+            current_interval = 0;
+            s_field = 0;
 
             // Change state back to selection
             change_app_state(STATE_SELECTION);
@@ -133,7 +140,7 @@ static void state_task(void *arg) {
         ESP_LOGI("state", "waiting, current state: %d", current_app_state);
         if (xQueueReceive(s_evt_queue, &evt, wait) == pdTRUE) {
             ESP_LOGI("state", "Event evt: %d", evt);
-            handle_event(evt);          // your switch (s_state) { ... }
+            handle_event(evt);          
         } else {
             ESP_LOGI("state", "TIMEOUT");
             tick_seconds();              // timeout = one second passed
@@ -208,12 +215,26 @@ static void handle_event(app_event_t evt) {
                 // lv_unlock();
 
                 s_remaining_sec = 0;
+                button_press_count = 0;
             }
 
             break;
 
         case EVT_TIMER_EXPIRED:
             // Timer Expired Event
+
+            if (current_app_state == STATE_RUNNING) {
+                change_app_state(STATE_BREAK);
+            }
+
+            else if (current_app_state == STATE_BREAK && current_interval < s_settings.intervals - 1) {
+                change_app_state(STATE_RUNNING);
+            }
+
+            else if (current_interval == s_settings.intervals - 1) {
+                change_app_state(STATE_DONE);
+            }
+
             break;
     }
     ESP_LOGI(TAG, "Event: %d in State: %d", evt, current_app_state);
@@ -226,8 +247,6 @@ int16_t app_get_remaining(void) {
 void tick_seconds() {
     
     if (s_remaining_sec >= 0) {
-        // int remaining_mins = (s_remaining_sec / 60);
-        // int remaining_secs = (s_remaining_sec % 60);
 
         // Updated LVGL Label with remaining time variables
         update_time_lbl_cb();
@@ -237,19 +256,7 @@ void tick_seconds() {
         s_remaining_sec--;
     }
 
-    if (s_remaining_sec < 0 && current_app_state == STATE_RUNNING) {
-        ESP_LOGI(TAG, "Work Completed, changing to break");
-        // Change Current State to Break
-        change_app_state(STATE_BREAK);
-    }
-
-    if (s_remaining_sec < 0 && current_app_state == STATE_BREAK && current_interval < s_settings.intervals - 1) {
-        ESP_LOGI(TAG, "Break Completed, Changing State to running");
-        change_app_state(STATE_RUNNING);
-    }
-
-    if (s_remaining_sec < 0 && current_interval == s_settings.intervals - 1) {
-        ESP_LOGI(TAG, "Timer Finished");
-        change_app_state(STATE_DONE);
+    if (s_remaining_sec < 0) {
+        app_post_event(EVT_TIMER_EXPIRED);
     }
 }
