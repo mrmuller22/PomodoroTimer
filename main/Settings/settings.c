@@ -15,7 +15,7 @@ timer_settings_t timer_settings = {
 };
 
 static const field_limits_t k_limits[SEL_COUNT] = {
-    [SEL_WORK_DURATION]     = { .min = 15, .max = 90, .step = 5, .def = 25},
+    [SEL_WORK_DURATION]     = { .min = 5, .max = 90, .step = 5, .def = 25}, // changed .min from 15
     [SEL_INTERVALS]         = { .min = 1, .max = 10, .step = 1, .def = 4},
     [SEL_SHORT_BREAK_DURATION]     = { .min = 5, .max = 30, .step = 5, .def = 5},
     [SEL_LONG_BREAK_DURATION]      = { .min = 10, .max = 60, .step = 5, .def = 15},
