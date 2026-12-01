@@ -190,11 +190,11 @@ void update_countdown_ticks(uint8_t step) {
 
     // Get the remaining seconds
     int16_t remaining_time = app_get_remaining();
-    ESP_LOGI("UI", "Remaing time in Min: %02d", remaining_time / 60);
+    // ESP_LOGI("UI", "Remaing time in Min: %02d", remaining_time / 60);
 
     int lit = (remaining_time + chunk - 1) / chunk;
     
-    ESP_LOGI("UI", "The highest postion Tick: %d", lit);
+    // ESP_LOGI("UI", "The highest postion Tick: %d", lit);
     static int last_lit = -1;
     if(lit == last_lit) return;
     last_lit = lit;
@@ -236,12 +236,14 @@ void flash_tick_cb(lv_timer_t *t) {
     bool on = (s_flashes_left % 2) == 0;
 
     if (flashing) {
-        
+        ESP_LOGI("UI", "Inside the Flash Tick CB");
         for (int i = 0; i < TICK_COUNT; i++) {
+            lvgl_port_lock(0);
             lv_obj_set_style_line_color(objects.ticks[i], 
                 lv_color_hex(on ? 0xFFFFFF : 0x333333), LV_PART_MAIN);
+
+            lvgl_port_unlock();
         }
-        
     }
     
 
@@ -253,5 +255,6 @@ void flash_tick_cb(lv_timer_t *t) {
 void start_flashes(void) {
     s_flashes_left = 10;
     flashing = true;
-    lv_timer_create(flash_tick_cb, 100, NULL);
+    lv_timer_t * flash_timer = lv_timer_create(flash_tick_cb, 300, NULL);
 }
+

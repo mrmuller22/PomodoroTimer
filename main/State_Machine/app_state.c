@@ -61,6 +61,10 @@ void change_app_state(app_state_t next) {
                 s_field = 0;
                 s_remaining_sec = s_settings.work_duration * 60;
             }
+
+            button_press_count = 0;
+            flashing = false;
+
             buzzer_beep(50, 50, 2);
             current_interval++;
 
@@ -139,12 +143,12 @@ static void state_task(void *arg) {
         TickType_t wait = (current_app_state == STATE_RUNNING || current_app_state == STATE_BREAK)
                               ? pdMS_TO_TICKS(100) : portMAX_DELAY; // Changed tick from 1000 for testing purpose
 
-        ESP_LOGI("state", "waiting, current state: %d", current_app_state);
+        // ESP_LOGI("state", "waiting, current state: %d", current_app_state);
         if (xQueueReceive(s_evt_queue, &evt, wait) == pdTRUE) {
-            ESP_LOGI("state", "Event evt: %d", evt);
+            // ESP_LOGI("state", "Event evt: %d", evt);
             handle_event(evt);          
         } else {
-            ESP_LOGI("state", "TIMEOUT");
+            // ESP_LOGI("state", "TIMEOUT");
             tick_seconds();              // timeout = one second passed
         }
     }
@@ -163,6 +167,12 @@ static void handle_event(app_event_t evt) {
     switch (evt) {
         case EVT_ENCODER_CHANGED:
             // Encoder Change Event
+
+            // Do nothing if State does not equal STATE_SELECTION
+            if (current_app_state != STATE_SELECTION) return;
+
+
+
             break;
 
         case EVT_BUTTON_RELEASE:
@@ -208,17 +218,17 @@ static void handle_event(app_event_t evt) {
             break;
         
         case EVT_BUTTON_HELD:
+            ESP_LOGI("state", "Button Held Event, Held Count: %u", button_press_count);
 
             button_press_count++;
 
-            if (button_press_count == 80 && !flashing) {
-                // lvgl_port_lock(0);
-                // start_flashes();
-                // lvgl_port_unlock();
+            if (button_press_count >= 80 && !flashing) {
+                ESP_LOGI("state", "Resetting Break Delay...");
+                
+                start_flashes();
+                
 
                 s_remaining_sec = 0;
-                button_press_count = 0;
-                flashing = false;
             }
 
             break;
