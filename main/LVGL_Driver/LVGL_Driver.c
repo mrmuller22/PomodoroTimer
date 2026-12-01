@@ -21,7 +21,7 @@ esp_err_t LVGL_Init(void)
     const lvgl_port_display_cfg_t disp_cfg = {
         .io_handle = lcd_get_panel_io_handle(),  
         .panel_handle = lcd_get_panel_handle(),  
-        .buffer_size = EXAMPLE_LCD_HEIGHT * 50,           
+        .buffer_size = EXAMPLE_LCD_HEIGHT * 25,           
         .double_buffer = 0,                    
         .hres = EXAMPLE_LCD_HEIGHT,                       
         .vres = EXAMPLE_LCD_WIDTH,                       

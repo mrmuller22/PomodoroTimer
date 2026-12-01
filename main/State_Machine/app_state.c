@@ -3,6 +3,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_timer.h"
+#include "esp_lvgl_port.h"
 
 #include "motor_driver.h"
 #include "ui.h"
@@ -17,6 +18,7 @@ static volatile app_state_t current_app_state = STATE_SELECTION;
 setting_field_t s_field = SEL_WORK_DURATION;
 const field_limits_t *s_limits;
 static volatile int16_t s_remaining_sec;
+volatile bool flashing = false;
 
 timer_settings_t s_settings;
 
@@ -209,13 +211,14 @@ static void handle_event(app_event_t evt) {
 
             button_press_count++;
 
-            if (button_press_count == 80) {
-                // lv_lock();
+            if (button_press_count == 80 && !flashing) {
+                // lvgl_port_lock(0);
                 // start_flashes();
-                // lv_unlock();
+                // lvgl_port_unlock();
 
                 s_remaining_sec = 0;
                 button_press_count = 0;
+                flashing = false;
             }
 
             break;

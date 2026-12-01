@@ -12,6 +12,7 @@ extern volatile bool timer_paused;
 
 extern volatile int tick_count;
 extern volatile uint8_t current_field;
+extern volatile bool flashing;
 
 static int s_flashes_left;
 

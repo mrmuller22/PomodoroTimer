@@ -7,6 +7,7 @@
 #include "TTP223_Driver/TTP223_Driver.h"
 #include "esp_timer.h"
 
+#include "esp_lvgl_port.h"
 #include "esp_log.h"
 // #include "actions.h"
 
@@ -141,6 +142,7 @@ void update_tick_cb(void *user_data) {
     if (tick > max_tick) tick = max_tick;
 
     // Looping through Tick and Updating BG color
+
     for(int i = 0; i < TICK_COUNT; i++) {
         // Color time fields red and rest fields green
         if (s_field == 0 || s_field == 1) {
@@ -165,6 +167,7 @@ void update_tick_cb(void *user_data) {
             lv_obj_add_flag(objects.tick_outline[j], LV_OBJ_FLAG_HIDDEN);
         }
     }
+    lv_refr_now(NULL);
 
     // Update label with proper value
     lv_label_set_text_fmt(objects.timer_label, k_label_fmt[current_field], (tick + 1) * limits->step);
@@ -201,6 +204,7 @@ void update_countdown_ticks(uint8_t step) {
 
 
     if (remaining_time > TICK_COUNT * 5) {
+        lvgl_port_lock(0);
         for (int j = 0; j < OUTLINE_COUNT; j++) {
             if (j < wrapped) {
                 lv_obj_remove_flag(objects.tick_outline[j], LV_OBJ_FLAG_HIDDEN);
@@ -212,6 +216,7 @@ void update_countdown_ticks(uint8_t step) {
         }
     }
 
+    lvgl_port_lock(0);
     for (int i = 0; i < TICK_COUNT; i++) {
         if (s_field == 0) {
                 lv_obj_set_style_line_color(objects.ticks[i], 
@@ -223,15 +228,22 @@ void update_countdown_ticks(uint8_t step) {
                 lv_color_hex(i < lit ? 0x008000 : 0x333333), LV_PART_MAIN);
         }
     }
+    lv_refr_now(NULL);
+    lvgl_port_unlock();
 }
 
 void flash_tick_cb(lv_timer_t *t) {
     bool on = (s_flashes_left % 2) == 0;
 
-    for (int i = 0; i < TICK_COUNT; i++) {
-        lv_obj_set_style_line_color(objects.ticks[i], 
-            lv_color_hex(on ? 0xFFFFFF : 0x333333), LV_PART_MAIN);
+    if (flashing) {
+        
+        for (int i = 0; i < TICK_COUNT; i++) {
+            lv_obj_set_style_line_color(objects.ticks[i], 
+                lv_color_hex(on ? 0xFFFFFF : 0x333333), LV_PART_MAIN);
+        }
+        
     }
+    
 
     if (--s_flashes_left <= 0) {
         lv_timer_delete(t);
@@ -240,5 +252,6 @@ void flash_tick_cb(lv_timer_t *t) {
 
 void start_flashes(void) {
     s_flashes_left = 10;
-    lv_timer_create(flash_tick_cb, 200, NULL);
+    flashing = true;
+    lv_timer_create(flash_tick_cb, 100, NULL);
 }

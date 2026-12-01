@@ -24,6 +24,7 @@ volatile static app_state_t current_app_state;
 extern timer_settings_t s_settings;
 static uint8_t current_interval = 0;
 static uint8_t button_press_count = 0;
+extern volatile bool flashing;
 
 void change_app_state(app_state_t next);
 void app_post_event(app_event_t evt);
