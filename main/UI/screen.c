@@ -34,6 +34,14 @@ void create_screen_timer_screen() {
             // lv_label_set_text(obj, "25:00");
             lv_obj_set_style_text_color(obj, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_font(obj, &lv_font_montserrat_48, LV_PART_MAIN | LV_STATE_DEFAULT);
+            
+            // Creating the Info Label
+            lv_obj_t *obj1 = lv_label_create(parent_obj);
+            objects.info_label = obj1;
+            lv_obj_align(obj1, LV_ALIGN_CENTER, 0, 40);
+            lv_label_set_text_fmt(obj1, "WORK");
+            lv_obj_set_style_text_color(obj1, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_text_font(obj1, &lv_font_montserrat_18, LV_PART_MAIN | LV_STATE_DEFAULT);
 
         
             // Calculate the Step of each tick

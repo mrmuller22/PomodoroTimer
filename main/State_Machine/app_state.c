@@ -141,7 +141,7 @@ static void state_task(void *arg) {
     for (;;) {
         // Wait for an event; while in RUNNING or BREAK, wake every second to count down
         TickType_t wait = (current_app_state == STATE_RUNNING || current_app_state == STATE_BREAK)
-                              ? pdMS_TO_TICKS(100) : portMAX_DELAY; // Changed tick from 1000 for testing purpose
+                              ? pdMS_TO_TICKS(1000) : portMAX_DELAY; // Changed tick from 1000 for testing purpose
 
         // ESP_LOGI("state", "waiting, current state: %d", current_app_state);
         if (xQueueReceive(s_evt_queue, &evt, wait) == pdTRUE) {
@@ -187,6 +187,7 @@ static void handle_event(app_event_t evt) {
 
                     // Reset Encoder Baseline and change UI
                     update_field_cb();
+                    // update_info_lb_cb();
                     tick_count = 0;
                 } 
 

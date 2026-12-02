@@ -22,6 +22,7 @@ typedef struct _objects_t {
     lv_obj_t *ticks[TICK_COUNT];
     lv_obj_t *tick_outline[6];
     lv_obj_t *timer_label;
+    lv_obj_t *info_label;
 
 } objects_t;
 

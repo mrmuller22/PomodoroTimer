@@ -69,6 +69,7 @@ void update_field_cb(void) {
 
             // Updating the Label
             lv_label_set_text_fmt(objects.timer_label, k_label_fmt[current_field], limits->def);
+            lv_label_set_text_fmt(objects.info_label, info_label[current_field], limits->def);            
             break;
 
         case 1:
@@ -87,6 +88,7 @@ void update_field_cb(void) {
 
             // Updating the Label
             lv_label_set_text_fmt(objects.timer_label, k_label_fmt[current_field], limits->def);
+            lv_label_set_text_fmt(objects.info_label, info_label[current_field], limits->def);
             break;
 
         case 2:
@@ -105,6 +107,7 @@ void update_field_cb(void) {
 
             // Updating the Label
             lv_label_set_text_fmt(objects.timer_label, k_label_fmt[current_field], limits->def);
+            lv_label_set_text_fmt(objects.info_label, info_label[current_field], limits->def);
             break;
             
 
@@ -124,6 +127,7 @@ void update_field_cb(void) {
 
             // Updating the Label
             lv_label_set_text_fmt(objects.timer_label, k_label_fmt[current_field], limits->def);
+            lv_label_set_text_fmt(objects.info_label, info_label[current_field], limits->def);
             break;
     }
 }

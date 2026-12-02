@@ -29,6 +29,10 @@ static const char *k_label_fmt[SEL_COUNT] = {
     "%02d:00", "%02d", "%02d:00", "%02d:00" 
 };
 
+static const char *info_label[SEL_COUNT] = {
+    "WORK", "INT", "S BREAK", "L BREAK"
+};
+
 extern timer_settings_t timer_settings;
 
 extern setting_field_t s_field;
