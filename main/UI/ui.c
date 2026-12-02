@@ -15,6 +15,7 @@
 
 static uint16_t last = 0xFFFF;
 static int16_t currentScreen = -1;
+uint8_t current_tick;
 
 
 lv_obj_t *getLvglObjectFromIndex(int32_t index) {
@@ -236,24 +237,32 @@ void flash_tick_cb(lv_timer_t *t) {
     bool on = (s_flashes_left % 2) == 0;
 
     if (flashing) {
-        ESP_LOGI("UI", "Inside the Flash Tick CB");
-        for (int i = 0; i < TICK_COUNT; i++) {
-            lvgl_port_lock(0);
-            lv_obj_set_style_line_color(objects.ticks[i], 
-                lv_color_hex(on ? 0xFFFFFF : 0x333333), LV_PART_MAIN);
+        current_tick = 3;
 
-            lvgl_port_unlock();
+        for (int i = 3; i >= 0; i--) {
+            if (i > 0) {
+                lv_obj_set_style_line_color(objects.ticks[i - 1], 
+                    lv_color_hex(0xFFFFFF), LV_PART_MAIN);
+            }
+            
+            else {
+               lv_obj_set_style_line_color(objects.ticks[11], 
+                    lv_color_hex(0xFFFFFF), LV_PART_MAIN); 
+            }
+
+            current_tick--;
         }
-    }
-    
 
-    if (--s_flashes_left <= 0) {
-        lv_timer_delete(t);
+    }
+
+    if (current_tick > 0) {
+       lv_timer_delete(t);
     }
 }
 
 void start_flashes(void) {
-    s_flashes_left = 10;
+    
+    // s_flashes_left = 10;
     flashing = true;
     lv_timer_t * flash_timer = lv_timer_create(flash_tick_cb, 300, NULL);
 }

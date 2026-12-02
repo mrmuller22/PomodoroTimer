@@ -220,15 +220,18 @@ static void handle_event(app_event_t evt) {
         case EVT_BUTTON_HELD:
             ESP_LOGI("state", "Button Held Event, Held Count: %u", button_press_count);
 
-            button_press_count++;
+            if (current_app_state == STATE_BREAK) {
+                button_press_count++;
 
-            if (button_press_count >= 80 && !flashing) {
-                ESP_LOGI("state", "Resetting Break Delay...");
-                
-                start_flashes();
-                
+                if (button_press_count >= 80 && !flashing) {
+                    ESP_LOGI("state", "Resetting Break Delay...");
+                    
+                    start_flashes();
 
-                s_remaining_sec = 0;
+                    s_remaining_sec = 0;
+
+                    vTaskDelay(pdMS_TO_TICKS(25));
+                }
             }
 
             break;

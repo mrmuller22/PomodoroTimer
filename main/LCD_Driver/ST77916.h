@@ -28,7 +28,7 @@
 
 #define ESP_PANEL_HOST_SPI_ID_DEFAULT       (SPI2_HOST)
 #define ESP_PANEL_LCD_SPI_MODE              (0)                   // 0/1/2/3, typically set to 0
-#define ESP_PANEL_LCD_SPI_CLK_HZ            (10 * 1000 * 1000)    // Should be an integer divisor of 80M, typically set to 40M
+#define ESP_PANEL_LCD_SPI_CLK_HZ            (16 * 1000 * 1000)    // Should be an integer divisor of 80M, typically set to 40M
 #define ESP_PANEL_LCD_SPI_TRANS_QUEUE_SZ    (10)                  // Typically set to 10
 #define ESP_PANEL_LCD_SPI_CMD_BITS          (32)                  // Typically set to 32
 #define ESP_PANEL_LCD_SPI_PARAM_BITS        (8)                   // Typically set to 8
