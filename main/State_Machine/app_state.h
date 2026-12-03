@@ -20,9 +20,9 @@ typedef enum {
     EVT_TIMER_EXPIRED
 } app_event_t;
 
-volatile static app_state_t current_app_state;
+extern volatile app_state_t current_app_state;
 extern timer_settings_t s_settings;
-static uint8_t current_interval = 0;
+extern uint8_t current_interval;
 static uint8_t button_press_count = 0;
 extern volatile bool flashing;
 

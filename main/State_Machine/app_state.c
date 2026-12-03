@@ -14,13 +14,14 @@
 static const char *TAG = "APP_STATES";
 static QueueHandle_t s_evt_queue;
 
-static volatile app_state_t current_app_state = STATE_SELECTION;
+volatile app_state_t current_app_state = STATE_SELECTION;
 setting_field_t s_field = SEL_WORK_DURATION;
 const field_limits_t *s_limits;
 static volatile int16_t s_remaining_sec;
 volatile bool flashing = false;
 
 timer_settings_t s_settings;
+uint8_t current_interval = 0;
 
 void change_app_state(app_state_t next) {
     if (next == current_app_state) return;
@@ -84,6 +85,7 @@ void change_app_state(app_state_t next) {
         case STATE_SELECTION: 
             s_field = 0;
             lv_async_call(update_tick_cb, NULL);
+            update_field_cb();
 
             break;
 
@@ -115,6 +117,7 @@ void change_app_state(app_state_t next) {
 
             // Update lvgl Ticks to reflect remaining time
             update_countdown_ticks(s_limits->step);
+            update_time_lbl_cb();
             break;
 
         case STATE_DONE:
@@ -141,7 +144,7 @@ static void state_task(void *arg) {
     for (;;) {
         // Wait for an event; while in RUNNING or BREAK, wake every second to count down
         TickType_t wait = (current_app_state == STATE_RUNNING || current_app_state == STATE_BREAK)
-                              ? pdMS_TO_TICKS(1000) : portMAX_DELAY; // Changed tick from 1000 for testing purpose
+                              ? pdMS_TO_TICKS(100) : portMAX_DELAY; // Changed tick from 1000 for testing purpose
 
         // ESP_LOGI("state", "waiting, current state: %d", current_app_state);
         if (xQueueReceive(s_evt_queue, &evt, wait) == pdTRUE) {

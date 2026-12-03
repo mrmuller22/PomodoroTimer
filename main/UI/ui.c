@@ -186,6 +186,25 @@ void update_time_lbl_cb() {
     
         last = remaining_time;
     }
+    
+    switch (current_app_state) {
+        case 1:
+            lv_label_set_text_fmt(objects.info_label, "%u/%u", (current_interval + 1), s_settings.intervals);
+            break;
+
+        case 3:
+            if (current_interval < s_settings.intervals - 1) {
+                lv_label_set_text(objects.info_label, info_label[2]);
+            }
+
+            else {
+                lv_label_set_text(objects.info_label, info_label[3]);
+            }
+            break;
+
+        default:
+            break;
+    }
 }
 
 void update_countdown_ticks(uint8_t step) {
