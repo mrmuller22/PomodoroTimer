@@ -144,7 +144,7 @@ static void state_task(void *arg) {
     for (;;) {
         // Wait for an event; while in RUNNING or BREAK, wake every second to count down
         TickType_t wait = (current_app_state == STATE_RUNNING || current_app_state == STATE_BREAK)
-                              ? pdMS_TO_TICKS(100) : portMAX_DELAY; // Changed tick from 1000 for testing purpose
+                              ? pdMS_TO_TICKS(1000) : portMAX_DELAY; // Changed tick from 1000 for testing purpose
 
         // ESP_LOGI("state", "waiting, current state: %d", current_app_state);
         if (xQueueReceive(s_evt_queue, &evt, wait) == pdTRUE) {
@@ -173,8 +173,6 @@ static void handle_event(app_event_t evt) {
 
             // Do nothing if State does not equal STATE_SELECTION
             if (current_app_state != STATE_SELECTION) return;
-
-
 
             break;
 
@@ -225,12 +223,13 @@ static void handle_event(app_event_t evt) {
             ESP_LOGI("state", "Button Held Event, Held Count: %u", button_press_count);
 
             if (current_app_state == STATE_BREAK) {
-                button_press_count++;
 
-                if (button_press_count >= 80 && !flashing) {
+                if (!flashing) {
                     ESP_LOGI("state", "Resetting Break Delay...");
                     
+                    lv_lock();
                     start_flashes();
+                    lv_unlock();
 
                     s_remaining_sec = 0;
 
@@ -269,9 +268,11 @@ void tick_seconds() {
     if (s_remaining_sec >= 0) {
 
         // Updated LVGL Label with remaining time variables
+        lv_lock();
         update_time_lbl_cb();
 
         update_countdown_ticks(s_limits->step);
+        lv_unlock();
 
         s_remaining_sec--;
     }

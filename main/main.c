@@ -11,28 +11,20 @@
 
 void app_main(void)
 {
+
+    // Intialization of Display
     LCD_Init();
     LVGL_Init();
     UI_Init();
 
+    // Intialization of IO
     buzzer_init();
-
+    touch_init();
     encoder_init();
-
-    // Creating the touch sensor task
-    xTaskCreate(
-        ttp223_task, 
-        "ttp223_task", 
-        TTP223_TASK_STACK_SIZE, 
-        NULL, 
-        TTP223_TASK_PRIORITY,
-        NULL
-    );
 
     // Intializing State Machine Thread
     app_state_init();
-
-
+    
     // Main loop for main task
     while (1) {
         lv_timer_handler();
