@@ -8,9 +8,9 @@
 #define TTP223_TASK_PRIORITY 2
 
 extern volatile bool button_pressed;
-extern volatile uint8_t press_count;
 
 
 void ttp223_task(void *pvParameters);
+void touch_init(void);
 
 #endif /* TTP223_DRIVER_H */

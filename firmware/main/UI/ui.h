@@ -7,8 +7,8 @@
 #include "settings.h"
 #include "app_state.h"
 
-extern volatile bool button_pressed;
-extern volatile uint8_t press_count;
+// extern volatile bool button_pressed;
+// extern volatile uint8_t press_count;
 extern volatile bool timer_active;
 extern volatile bool timer_paused;
 

@@ -172,7 +172,7 @@ void update_tick_cb(void *user_data) {
             lv_obj_add_flag(objects.tick_outline[j], LV_OBJ_FLAG_HIDDEN);
         }
     }
-    lv_refr_now(NULL);
+    // lv_refr_now(NULL);
 
     // Update label with proper value
     lv_label_set_text_fmt(objects.timer_label, k_label_fmt[current_field], (tick + 1) * limits->step);
@@ -238,6 +238,7 @@ void update_countdown_ticks(uint8_t step) {
                 lv_obj_add_flag(objects.tick_outline[j], LV_OBJ_FLAG_HIDDEN);
             }
         }
+        lvgl_port_unlock();
     }
 
     lvgl_port_lock(0);
@@ -252,7 +253,7 @@ void update_countdown_ticks(uint8_t step) {
                 lv_color_hex(i < lit ? 0x008000 : 0x333333), LV_PART_MAIN);
         }
     }
-    lv_refr_now(NULL);
+    // lv_refr_now(NULL);
     lvgl_port_unlock();
 }
 
@@ -287,6 +288,6 @@ void start_flashes(void) {
     
     // s_flashes_left = 10;
     flashing = true;
-    lv_timer_t * flash_timer = lv_timer_create(flash_tick_cb, 300, NULL);
+    lv_timer_t * flash_timer = lv_timer_create(flash_tick_cb, 500, NULL);
 }
 
