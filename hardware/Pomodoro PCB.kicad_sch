@@ -1182,129 +1182,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:TestPoint_Small"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0.762)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "TP"
-				(at 0 3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TestPoint_Small"
-				(at 0 2.032 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "test point"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "test point tp"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Pin* Test*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TestPoint_Small_0_1"
-				(circle
-					(center 0 0)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "TestPoint_Small_1_1"
-				(pin passive line
-					(at 0 0 90)
-					(length 0)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:Buzzer"
 			(pin_names
 				(offset 0.0254)
@@ -5195,22 +5072,28 @@
 		(uuid "eb493bea-d75e-407b-8b3b-931607700b4d")
 	)
 	(junction
-		(at 212.09 226.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0b0aba09-c9ab-4bbf-a968-df0487019703")
-	)
-	(junction
 		(at 287.02 208.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "15cc1ee8-d202-4910-87b9-55485cf5ae14")
 	)
 	(junction
+		(at 219.71 233.68)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1920b571-c504-4f92-a3e0-bc28f0c5db04")
+	)
+	(junction
 		(at 261.62 246.38)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1931d28e-c168-49a6-a707-88120b96602f")
+	)
+	(junction
+		(at 200.66 215.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1b6a89f1-7ff7-4054-92ca-daa6da5461df")
 	)
 	(junction
 		(at 226.06 62.23)
@@ -5255,12 +5138,6 @@
 		(uuid "2f8a32b1-3f76-4032-ac38-caceb7b851bb")
 	)
 	(junction
-		(at 204.47 218.44)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3022c690-3aed-40a3-8be5-0e4b7c7654e5")
-	)
-	(junction
 		(at 101.6 177.8)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5279,40 +5156,16 @@
 		(uuid "4c092bed-0aba-4c3a-99f6-46ee262f9ace")
 	)
 	(junction
-		(at 208.28 223.52)
+		(at 204.47 218.44)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "566aacf1-0f8d-4749-b8f1-81a3bb3dce6c")
+		(uuid "5bcf56d3-9c1b-4228-9177-eca7bde54456")
 	)
 	(junction
 		(at 212.09 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5f98ca0f-7ffe-4257-b46a-0517551e0c27")
-	)
-	(junction
-		(at 45.72 234.95)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6acefada-6924-4a8d-9796-bb6f5903b6d0")
-	)
-	(junction
-		(at 312.42 231.14)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6adecd49-696c-4b23-952d-0d089446d4f1")
-	)
-	(junction
-		(at 308.61 220.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6c6e98c5-06ad-4632-a611-0c3b2821073c")
-	)
-	(junction
-		(at 219.71 233.68)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "711e9402-e1f5-4b91-8ad6-5f6d026d284f")
 	)
 	(junction
 		(at 309.88 19.05)
@@ -5351,16 +5204,16 @@
 		(uuid "99d9c650-ad7a-4d2f-9f31-865790314c90")
 	)
 	(junction
-		(at 215.9 231.14)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9eaa8606-6ef4-4b6a-9f08-38f8f9b691f7")
-	)
-	(junction
 		(at 137.16 105.41)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a163851f-3fa1-4589-b91a-0750cfa8cdfe")
+	)
+	(junction
+		(at 208.28 223.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a5265bb1-4260-443b-bcbe-422f197d9bee")
 	)
 	(junction
 		(at 292.1 26.67)
@@ -5393,22 +5246,22 @@
 		(uuid "c41ee1d1-9748-4a76-84c3-a3c7b96f31af")
 	)
 	(junction
-		(at 200.66 215.9)
+		(at 215.9 231.14)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c78b5aed-8d71-41d8-9c0f-0450bd5d48af")
-	)
-	(junction
-		(at 306.07 226.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d40350e7-32c1-4f96-9399-d036030524f3")
+		(uuid "e08a8eef-81b8-468a-b199-5ec1220947ba")
 	)
 	(junction
 		(at 156.21 92.71)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e82e6ab2-bb77-4888-b9ba-16e06c18c10e")
+	)
+	(junction
+		(at 212.09 226.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f072286a-b1f8-40bd-b102-cb638450a408")
 	)
 	(junction
 		(at 226.06 53.34)
@@ -5525,6 +5378,16 @@
 			(type default)
 		)
 		(uuid "049e72c8-57da-4d90-8045-3b922247244a")
+	)
+	(wire
+		(pts
+			(xy 198.12 223.52) (xy 208.28 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0514c4a8-79a2-4fa2-98b7-234b84dcc0d1")
 	)
 	(wire
 		(pts
@@ -5678,13 +5541,13 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 76.2) (xy 220.98 76.2)
+			(xy 201.93 91.44) (xy 208.28 91.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "18f6af7c-a035-4b04-b7ad-d6d10da3bea1")
+		(uuid "194e80db-1416-4ae3-8de8-92c83d4880d3")
 	)
 	(wire
 		(pts
@@ -5788,16 +5651,6 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 264.16) (xy 242.57 264.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "25cc11df-3c83-41e2-858c-fd6a642d1a8e")
-	)
-	(wire
-		(pts
 			(xy 53.34 121.92) (xy 48.26 121.92)
 		)
 		(stroke
@@ -5888,13 +5741,13 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 93.98) (xy 220.98 93.98)
+			(xy 201.93 76.2) (xy 208.28 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "306ab451-f41f-4a6c-a4d5-56aea80a0161")
+		(uuid "2f87bb55-47fd-4c02-a6f4-a4171cb3f33b")
 	)
 	(wire
 		(pts
@@ -5958,7 +5811,7 @@
 	)
 	(wire
 		(pts
-			(xy 303.53 226.06) (xy 306.07 226.06)
+			(xy 303.53 226.06) (xy 307.34 226.06)
 		)
 		(stroke
 			(width 0)
@@ -5975,6 +5828,16 @@
 			(type default)
 		)
 		(uuid "3e7ce30f-05ff-4a0a-a5fc-4914ec0ec2df")
+	)
+	(wire
+		(pts
+			(xy 201.93 78.74) (xy 208.28 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f04f2bf-6f63-45ed-9190-614639c36bd9")
 	)
 	(wire
 		(pts
@@ -6138,16 +6001,6 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 223.52) (xy 208.28 223.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "53d961fa-6fda-4dcd-84dd-6d7eb52e5362")
-	)
-	(wire
-		(pts
 			(xy 26.67 40.64) (xy 35.56 40.64)
 		)
 		(stroke
@@ -6188,6 +6041,16 @@
 	)
 	(wire
 		(pts
+			(xy 198.12 233.68) (xy 219.71 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56c2c9ae-e5e4-4d55-b3fc-626d2c44c9fd")
+	)
+	(wire
+		(pts
 			(xy 373.38 74.93) (xy 387.35 74.93)
 		)
 		(stroke
@@ -6215,16 +6078,6 @@
 			(type default)
 		)
 		(uuid "5f73a8b9-c4cb-4390-a41e-6ec3d5dc987b")
-	)
-	(wire
-		(pts
-			(xy 201.93 86.36) (xy 220.98 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "61eb6060-dedb-4bed-a016-7c9d058961b8")
 	)
 	(wire
 		(pts
@@ -6278,36 +6131,6 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 81.28) (xy 220.98 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6a19dd58-8d87-4dac-aaac-c2b73df798c8")
-	)
-	(wire
-		(pts
-			(xy 190.5 215.9) (xy 200.66 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6a665e82-17fd-4209-bbe8-7512f7c7c94e")
-	)
-	(wire
-		(pts
-			(xy 190.5 226.06) (xy 212.09 226.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6a808f24-f70b-486b-9212-d12d54f4282b")
-	)
-	(wire
-		(pts
 			(xy 129.54 132.08) (xy 143.51 132.08)
 		)
 		(stroke
@@ -6325,6 +6148,16 @@
 			(type default)
 		)
 		(uuid "6e427937-fff0-4021-8385-f8a99d7cb790")
+	)
+	(wire
+		(pts
+			(xy 201.93 73.66) (xy 208.28 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e92cd1f-15f1-4b83-b097-dd5929eb9d2f")
 	)
 	(wire
 		(pts
@@ -6398,16 +6231,6 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 234.95) (xy 45.72 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "75c6bb9f-6112-4527-afdc-1d86e13791f6")
-	)
-	(wire
-		(pts
 			(xy 259.08 231.14) (xy 261.62 231.14)
 		)
 		(stroke
@@ -6478,16 +6301,6 @@
 	)
 	(wire
 		(pts
-			(xy 373.38 54.61) (xy 402.59 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7e5dc87c-c986-401c-9046-3e3eadae3745")
-	)
-	(wire
-		(pts
 			(xy 35.56 43.18) (xy 41.91 43.18)
 		)
 		(stroke
@@ -6555,16 +6368,6 @@
 			(type default)
 		)
 		(uuid "8a8193ff-0417-49ac-8c9e-b033e2b0b5cc")
-	)
-	(wire
-		(pts
-			(xy 229.87 256.54) (xy 242.57 256.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8bd576e6-12d7-49e3-b642-a0b71249f7da")
 	)
 	(wire
 		(pts
@@ -6718,16 +6521,6 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 83.82) (xy 220.98 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "996ea8b2-4080-4b9d-86ff-099414835516")
-	)
-	(wire
-		(pts
 			(xy 83.82 187.96) (xy 83.82 190.5)
 		)
 		(stroke
@@ -6828,16 +6621,6 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 73.66) (xy 220.98 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a44ca130-fd20-4a47-9e98-4421383fa691")
-	)
-	(wire
-		(pts
 			(xy 82.55 74.93) (xy 90.17 74.93)
 		)
 		(stroke
@@ -6848,7 +6631,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 234.95) (xy 49.53 234.95)
+			(xy 41.91 234.95) (xy 49.53 234.95)
 		)
 		(stroke
 			(width 0)
@@ -6878,23 +6661,13 @@
 	)
 	(wire
 		(pts
-			(xy 308.61 218.44) (xy 308.61 220.98)
+			(xy 198.12 231.14) (xy 215.9 231.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a8868d58-8696-46f6-a55d-0e0bf2297810")
-	)
-	(wire
-		(pts
-			(xy 314.96 233.68) (xy 312.42 233.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a98fee42-cad6-44a3-b4d5-da2eb4e8582f")
+		(uuid "aac0c753-b219-4b53-b7dd-83aa971be7a0")
 	)
 	(wire
 		(pts
@@ -6908,16 +6681,6 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 218.44) (xy 204.47 218.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "abc9d7fa-44b2-416c-be09-29fc9af213e7")
-	)
-	(wire
-		(pts
 			(xy 257.81 118.11) (xy 327.66 118.11)
 		)
 		(stroke
@@ -6925,6 +6688,16 @@
 			(type default)
 		)
 		(uuid "ae7ef9a7-2905-437b-9f9f-34fdbbff4467")
+	)
+	(wire
+		(pts
+			(xy 373.38 54.61) (xy 388.62 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af5a3a03-797f-4e66-bf9b-4c061b78cae8")
 	)
 	(wire
 		(pts
@@ -6945,6 +6718,16 @@
 			(type default)
 		)
 		(uuid "b14702b8-ddcf-41ba-8110-2ce40f6ca51b")
+	)
+	(wire
+		(pts
+			(xy 201.93 86.36) (xy 208.28 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b181b473-09a0-4242-a665-366dbb7389c7")
 	)
 	(wire
 		(pts
@@ -6988,16 +6771,6 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 260.35) (xy 242.57 260.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b3c4c3fd-6079-4bbb-b3b4-b521e82f1ea1")
-	)
-	(wire
-		(pts
 			(xy 295.91 231.14) (xy 273.05 231.14)
 		)
 		(stroke
@@ -7028,13 +6801,13 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 231.14) (xy 215.9 231.14)
+			(xy 201.93 83.82) (xy 208.28 83.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bb67257f-2aad-4d99-9814-ceaf0f00e9c5")
+		(uuid "ba4ec91c-287a-446e-9c7a-e690fbdd72aa")
 	)
 	(wire
 		(pts
@@ -7098,13 +6871,13 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 233.68) (xy 219.71 233.68)
+			(xy 198.12 218.44) (xy 204.47 218.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c3773596-852f-4139-93e8-441de1b0bd55")
+		(uuid "c3c9121c-cab3-436a-9750-bdde1fd1838b")
 	)
 	(wire
 		(pts
@@ -7185,26 +6958,6 @@
 			(type default)
 		)
 		(uuid "c7ab0cac-7885-4975-973c-4b7a760e6bc5")
-	)
-	(wire
-		(pts
-			(xy 201.93 78.74) (xy 220.98 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c86bc174-f389-411a-9ddd-6706851edd3a")
-	)
-	(wire
-		(pts
-			(xy 312.42 233.68) (xy 312.42 231.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c91ef269-235f-4187-9c32-2c8b68b92058")
 	)
 	(wire
 		(pts
@@ -7348,16 +7101,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 231.14) (xy 45.72 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d2a8e473-18f7-4d38-8fff-53fefb5f2291")
-	)
-	(wire
-		(pts
 			(xy 215.9 231.14) (xy 215.9 236.22)
 		)
 		(stroke
@@ -7395,16 +7138,6 @@
 			(type default)
 		)
 		(uuid "da44c149-f242-48c6-976b-14766424889c")
-	)
-	(wire
-		(pts
-			(xy 201.93 91.44) (xy 220.98 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dc599be5-3071-44f7-86d0-dc6a3dd0fe15")
 	)
 	(wire
 		(pts
@@ -7448,6 +7181,16 @@
 	)
 	(wire
 		(pts
+			(xy 201.93 81.28) (xy 208.28 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e211330d-2f11-4072-afd3-df22592ad93e")
+	)
+	(wire
+		(pts
 			(xy 130.81 232.41) (xy 130.81 237.49)
 		)
 		(stroke
@@ -7465,6 +7208,26 @@
 			(type default)
 		)
 		(uuid "e4b9e03b-dea0-4e14-87be-d903e7bd3812")
+	)
+	(wire
+		(pts
+			(xy 198.12 226.06) (xy 212.09 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e60d8422-d27e-452f-a89b-7d63ffa0ce68")
+	)
+	(wire
+		(pts
+			(xy 201.93 88.9) (xy 208.28 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6495859-dedd-4a59-859f-a27c23422299")
 	)
 	(wire
 		(pts
@@ -7558,16 +7321,6 @@
 	)
 	(wire
 		(pts
-			(xy 306.07 226.06) (xy 307.34 226.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f138c4f3-684c-452f-9b2c-304435bbf120")
-	)
-	(wire
-		(pts
 			(xy 259.08 223.52) (xy 289.56 223.52)
 		)
 		(stroke
@@ -7585,6 +7338,16 @@
 			(type default)
 		)
 		(uuid "f3aeb1c0-65f4-4518-b392-4c63acbee914")
+	)
+	(wire
+		(pts
+			(xy 201.93 93.98) (xy 208.28 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f62b5b5b-aee4-4e67-94ba-94b6c5c46016")
 	)
 	(wire
 		(pts
@@ -7608,13 +7371,13 @@
 	)
 	(wire
 		(pts
-			(xy 306.07 226.06) (xy 306.07 229.87)
+			(xy 198.12 215.9) (xy 200.66 215.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f8879df0-a630-447c-8bc6-f74c2df34604")
+		(uuid "f873171b-524e-404e-9e96-a2b587d5cf9e")
 	)
 	(wire
 		(pts
@@ -7706,16 +7469,6 @@
 		)
 		(uuid "ff5fbb94-27e2-4d9f-b26b-362fa2117f64")
 	)
-	(wire
-		(pts
-			(xy 201.93 88.9) (xy 220.98 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ff985538-f955-4108-8ebe-6a7e8bc95dfe")
-	)
 	(label "MAG_DO"
 		(at 387.35 82.55 0)
 		(effects
@@ -7755,16 +7508,6 @@
 			(justify right bottom)
 		)
 		(uuid "14819b8c-5ae4-47d8-9bfb-4d30b07a3020")
-	)
-	(label "M_U"
-		(at 308.61 218.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1583f817-2afc-41cb-8bb8-e4a8880ce800")
 	)
 	(label "MD_WL"
 		(at 198.12 233.68 180)
@@ -7905,16 +7648,6 @@
 			(justify left bottom)
 		)
 		(uuid "470319f8-ca85-4057-82cd-5bbd2ac9979c")
-	)
-	(label "M_V"
-		(at 306.07 229.87 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "47583bd7-8221-445d-95c3-a189ce45856d")
 	)
 	(label "RTS"
 		(at 90.17 92.71 0)
@@ -8076,16 +7809,6 @@
 		)
 		(uuid "88ddce4f-58de-477f-b14a-8c75398876ea")
 	)
-	(label "M_U"
-		(at 229.87 256.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8979ffe2-3e94-4fa6-bdf2-28ddb7f971e5")
-	)
 	(label "MD_VL"
 		(at 198.12 226.06 180)
 		(effects
@@ -8095,26 +7818,6 @@
 			(justify right bottom)
 		)
 		(uuid "8c9c048e-b739-4c26-91aa-1f60c6cec28b")
-	)
-	(label "M_W"
-		(at 229.87 264.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "93266a60-393e-4faa-a517-b9027749e830")
-	)
-	(label "M_V"
-		(at 229.87 260.35 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9c7b4f2e-22ea-43a6-89fa-3ecf7d533397")
 	)
 	(label "LCD_TE"
 		(at 208.28 88.9 0)
@@ -8145,16 +7848,6 @@
 			(justify left bottom)
 		)
 		(uuid "a9a6eb56-0c9d-4f24-b8af-f40d19975cec")
-	)
-	(label "M_W"
-		(at 314.96 233.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a9d0a7b4-06c1-4eb3-b5e5-f65067eb17a9")
 	)
 	(label "LCD_CS"
 		(at 208.28 86.36 0)
@@ -8496,82 +8189,6 @@
 			(project "Pomodoro PCB"
 				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
 					(reference "Q1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 190.5 218.44 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0b259514-d77f-4790-9598-9b8834efba8e")
-		(property "Reference" "TP25"
-			(at 175.006 218.44 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MD_UL"
-			(at 181.864 218.44 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 190.5 213.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.5 213.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 190.5 218.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "192a2081-ff3f-4649-9db3-68196323f94a")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP25")
 					(unit 1)
 				)
 			)
@@ -9299,84 +8916,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint_Small")
-		(at 220.98 76.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2740d699-bb57-40e0-9335-3d6ffa218920")
-		(property "Reference" "TP16"
-			(at 222.25 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LCD IO1"
-			(at 227.33 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 226.06 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 226.06 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 220.98 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6b05d249-7f9c-491a-92aa-a464f57c5d3a")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:LED")
 		(at 287.02 240.03 90)
 		(unit 1)
@@ -9399,7 +8938,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "BLED"
+		(property "Value" "STD_BY_LED"
 			(at 290.83 242.8874 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9410,7 +8949,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_SMD:LED_0201_0603Metric"
 			(at 287.02 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -9581,7 +9120,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical"
 			(at 321.31 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -9867,82 +9406,6 @@
 			(project "Pomodoro PCB"
 				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
 					(reference "R14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 190.5 223.52 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3622504c-465c-42f4-9341-f05a948b8dc6")
-		(property "Reference" "TP26"
-			(at 175.006 223.52 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MD_VH"
-			(at 181.864 223.52 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 190.5 218.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.5 218.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 190.5 223.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ddd8b907-ae8b-4bb5-b350-05a96023cd3b")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP26")
 					(unit 1)
 				)
 			)
@@ -10290,82 +9753,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 190.5 233.68 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "37c594ca-486e-4ff0-abfe-5b1c355246db")
-		(property "Reference" "TP29"
-			(at 174.498 233.68 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MD_WL"
-			(at 181.61 233.68 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 190.5 228.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.5 228.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 190.5 233.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8e090d96-6be5-4845-a52f-86dba548a659")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP29")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 200.66 240.03 0)
 		(unit 1)
@@ -10523,160 +9910,6 @@
 			(project "Pomodoro PCB"
 				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
 					(reference "C3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 190.5 231.14 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3d283546-2b63-45e1-a40c-898f1ca28b64")
-		(property "Reference" "TP28"
-			(at 174.752 231.394 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MD_WH"
-			(at 181.864 231.394 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 190.5 226.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.5 226.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 190.5 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d2d2f2cd-8d52-4a23-8b5f-638274c70d2e")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP28")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 242.57 256.54 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3f4a9e8a-d2b2-4e94-b3fa-dfb9152dce35")
-		(property "Reference" "TP30"
-			(at 247.904 256.54 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M_U"
-			(at 253.238 256.5401 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 242.57 261.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 242.57 261.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 242.57 256.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f7fd62bf-9070-46cf-9019-1e1f247cfe8e")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP30")
 					(unit 1)
 				)
 			)
@@ -10951,7 +10184,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
+		(property "Footprint" "Testpoint_F&B:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
 			(at 402.59 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -11502,7 +10735,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
+		(property "Footprint" "Testpoint_F&B:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
 			(at 132.08 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -11658,7 +10891,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
+		(property "Footprint" "Testpoint_F&B:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
 			(at 21.59 20.32 0)
 			(hide yes)
 			(show_name no)
@@ -12025,84 +11258,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint_Small")
-		(at 220.98 78.74 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6ccd70b2-4e11-4a6e-9511-c3792b12cb7a")
-		(property "Reference" "TP17"
-			(at 222.25 78.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LCD IO2"
-			(at 227.33 78.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 226.06 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 226.06 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 220.98 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2769b7a8-0ccf-4db7-8854-915080b5fc6f")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP17")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5V")
 		(at 50.8 85.09 270)
 		(unit 1)
@@ -12176,82 +11331,6 @@
 			(project "Pomodoro PCB"
 				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
 					(reference "#PWR08")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 190.5 215.9 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6dab4ff9-b604-4fd8-ad37-a1c91f8d79fd")
-		(property "Reference" "TP24"
-			(at 175.006 215.9 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MD_UH"
-			(at 181.864 215.9 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 190.5 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.5 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 190.5 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "efbfc718-8a6f-41df-8f5d-3419f8e3e6b0")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP24")
 					(unit 1)
 				)
 			)
@@ -13010,7 +12089,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
+		(property "Footprint" "Testpoint_F&B:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
 			(at 142.24 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -13050,84 +12129,6 @@
 			(project "Pomodoro PCB"
 				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
 					(reference "TP6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint_Small")
-		(at 220.98 86.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7a5941c7-7929-4f21-a6c4-5cebbf691caa")
-		(property "Reference" "TP20"
-			(at 222.25 86.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LCD CS"
-			(at 227.33 86.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 226.06 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 226.06 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 220.98 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e829e59d-d43b-449a-96f4-a6b0f2ec8179")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP20")
 					(unit 1)
 				)
 			)
@@ -13572,84 +12573,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint_Small")
-		(at 220.98 73.66 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7f9f1e2f-655d-4cd1-9a33-545a5f217b2a")
-		(property "Reference" "TP15"
-			(at 222.25 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LCD IO0"
-			(at 227.33 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 226.06 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 226.06 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 220.98 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "453a94c0-cca1-4932-b653-a108309e6085")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3.3V")
 		(at 36.83 171.45 0)
 		(unit 1)
@@ -13728,84 +12651,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 242.57 264.16 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "83215eb7-4ed5-4093-b7af-f5bde91677b4")
-		(property "Reference" "TP32"
-			(at 247.904 264.16 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M_W"
-			(at 253.492 264.1601 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 242.57 269.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 242.57 269.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 242.57 264.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "14daac38-8b60-4e1e-9e71-c7c993995bb2")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP32")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 226.06 63.5 0)
 		(unit 1)
@@ -13878,85 +12723,6 @@
 			(project "Pomodoro PCB"
 				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
 					(reference "#PWR010")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 45.72 231.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "86dfa32c-a5e2-4a02-a6aa-fde75cd9304b")
-		(property "Reference" "TP11"
-			(at 48.26 226.5679 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "BUZZER"
-			(at 48.26 229.1079 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 50.8 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 45.72 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7cf17fed-d6eb-4f54-8d9e-21abcdcb1c70")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP11")
 					(unit 1)
 				)
 			)
@@ -14121,84 +12887,6 @@
 			(project "Pomodoro PCB"
 				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
 					(reference "R11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint_Small")
-		(at 220.98 93.98 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "904544c3-17ea-464a-989a-81bdd8b34143")
-		(property "Reference" "TP23"
-			(at 222.25 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LCD BL"
-			(at 227.33 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 226.06 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 226.06 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 220.98 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "faa3cbf5-fce2-4d05-a68e-131fdfad2ecb")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP23")
 					(unit 1)
 				)
 			)
@@ -14603,84 +13291,6 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 242.57 260.35 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9ce1369a-bc9a-4cd9-b408-251b7a9792b2")
-		(property "Reference" "TP31"
-			(at 247.904 260.35 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M_V"
-			(at 253.238 260.3501 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 242.57 265.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 242.57 265.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 242.57 260.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7b8df17a-1b54-44fa-a7f7-5ba2431a1380")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP31")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
 		(at 49.53 25.4 270)
 		(unit 1)
 		(body_style 1)
@@ -14713,7 +13323,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
+		(property "Footprint" "Testpoint_F&B:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
 			(at 49.53 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -15187,7 +13797,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TMC6300-LA:QFN40P300X300X90-21N"
+		(property "Footprint" "TMC6300:QFN40P300X300X90-21N"
 			(at 241.3 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -15972,7 +14582,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
+		(property "Footprint" "Testpoint_F&B:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
 			(at 41.91 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -16012,84 +14622,6 @@
 			(project "Pomodoro PCB"
 				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
 					(reference "TP1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint_Small")
-		(at 220.98 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b2c2b587-a16b-4792-886f-c35e915f802e")
-		(property "Reference" "TP18"
-			(at 222.25 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LCD IO3"
-			(at 227.33 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 226.06 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 226.06 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 220.98 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2e4d8131-2377-4544-9a6b-58ff61c400c3")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP18")
 					(unit 1)
 				)
 			)
@@ -16247,82 +14779,6 @@
 			(project "Pomodoro PCB"
 				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
 					(reference "#PWR022")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 190.5 226.06 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ba5f0cad-2a5e-47c5-843e-88e9dc4454d6")
-		(property "Reference" "TP27"
-			(at 175.006 226.06 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MD_VL"
-			(at 181.864 226.06 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 190.5 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.5 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 190.5 226.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "151703a9-9089-4e06-a7df-b7ef9482dacf")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP27")
 					(unit 1)
 				)
 			)
@@ -16568,162 +15024,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint_Small")
-		(at 220.98 83.82 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c6a10c94-dea2-4cf4-88a1-2bc9af5e560b")
-		(property "Reference" "TP19"
-			(at 222.25 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LCD SCLK"
-			(at 227.33 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 226.06 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 226.06 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 220.98 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b6649dfe-e3ea-4cd2-b81b-4841cb3c857e")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP19")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint_Small")
-		(at 220.98 91.44 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c774a5e5-84dd-4c19-a343-0866f7d3d87e")
-		(property "Reference" "TP22"
-			(at 222.25 91.44 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LCD RST"
-			(at 227.33 91.44 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 226.06 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 226.06 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 220.98 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "106127f6-7b46-4c66-beeb-faa10a57a2b6")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3.3V")
 		(at 222.25 187.96 0)
 		(unit 1)
@@ -16918,7 +15218,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
+		(property "Footprint" "Testpoint_F&B:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
 			(at 217.17 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -17726,7 +16026,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
+		(property "Footprint" "Testpoint_F&B:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
 			(at 214.63 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -17781,10 +16081,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e1ac9898-b209-4715-8023-ac05a98326e2")
 		(property "Reference" "D2"
-			(at 281.94 240.3474 90)
+			(at 280.924 236.474 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17794,8 +16093,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "GLED"
-			(at 281.94 242.8874 90)
+		(property "Value" "MD_DIAG_LED"
+			(at 282.194 237.744 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17898,7 +16197,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
+		(property "Footprint" "Testpoint_F&B:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
 			(at 403.86 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -18098,163 +16397,6 @@
 			(project "Pomodoro PCB"
 				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
 					(reference "#PWR034")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint_Small")
-		(at 220.98 88.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fd633edd-4b6d-4c46-bea9-a4ae5b6ee899")
-		(property "Reference" "TP21"
-			(at 222.25 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LCD TE"
-			(at 227.33 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 226.06 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 226.06 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 220.98 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c5f12c35-243c-4432-a00d-568eac81d23e")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP21")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 402.59 54.61 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "fd6f0cb5-2fcb-48b5-9d03-e9cfd871ebba")
-		(property "Reference" "TP12"
-			(at 407.67 53.3399 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Touch"
-			(at 407.67 55.8799 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 402.59 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 402.59 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 402.59 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4d3bba8e-1eb8-4818-b5e1-25e09dfab031")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP12")
 					(unit 1)
 				)
 			)
