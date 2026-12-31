@@ -5739,12 +5739,6 @@
 		(uuid "3b039333-f7a6-40eb-b178-7b7887b821f4")
 	)
 	(junction
-		(at 135.89 105.41)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "42dddcb0-b9f1-4d9a-8658-c17c54f3aac6")
-	)
-	(junction
 		(at 137.16 64.77)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5791,6 +5785,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7de9431f-7fe2-4f48-af90-44cdaa74a44a")
+	)
+	(junction
+		(at 137.16 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "80be774b-9298-45cd-872d-c05d89cb5b6a")
 	)
 	(junction
 		(at 153.67 74.93)
@@ -6068,6 +6068,16 @@
 	)
 	(wire
 		(pts
+			(xy 373.38 52.07) (xy 388.62 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b8cf9ff-ed35-46d6-89a5-da06542df35b")
+	)
+	(wire
+		(pts
 			(xy 312.42 220.98) (xy 316.23 220.98)
 		)
 		(stroke
@@ -6115,6 +6125,16 @@
 			(type default)
 		)
 		(uuid "108ca2ce-e852-4422-8ff1-185368c26cc1")
+	)
+	(wire
+		(pts
+			(xy 137.16 101.6) (xy 140.97 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10faaf17-c782-4817-8490-6f7cf994cc6a")
 	)
 	(wire
 		(pts
@@ -7048,6 +7068,16 @@
 	)
 	(wire
 		(pts
+			(xy 128.27 101.6) (xy 137.16 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88f5820e-6bf7-48b3-bed0-916603a182b8")
+	)
+	(wire
+		(pts
 			(xy 52.07 222.25) (xy 46.99 222.25)
 		)
 		(stroke
@@ -7125,16 +7155,6 @@
 			(type default)
 		)
 		(uuid "8dd33be5-1717-4dd0-9046-0272b1858519")
-	)
-	(wire
-		(pts
-			(xy 129.54 105.41) (xy 135.89 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8e697ea3-e6c5-4eda-8165-4ba4d1a85f40")
 	)
 	(wire
 		(pts
@@ -7778,16 +7798,6 @@
 	)
 	(wire
 		(pts
-			(xy 140.97 105.41) (xy 140.97 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d14d9013-4940-4d1d-80b2-c1ddfdc7e4c7")
-	)
-	(wire
-		(pts
 			(xy 36.83 171.45) (xy 36.83 175.26)
 		)
 		(stroke
@@ -7858,16 +7868,6 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 105.41) (xy 140.97 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dbec3e3b-3f55-4aba-87ee-e308dd58c57a")
-	)
-	(wire
-		(pts
 			(xy 50.8 255.27) (xy 46.99 255.27)
 		)
 		(stroke
@@ -7895,6 +7895,16 @@
 			(type default)
 		)
 		(uuid "dd280a68-86e2-417e-b6f2-70b661a56ba2")
+	)
+	(wire
+		(pts
+			(xy 140.97 101.6) (xy 140.97 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df103719-14b6-4284-a21b-464957560862")
 	)
 	(wire
 		(pts
@@ -7975,16 +7985,6 @@
 			(type default)
 		)
 		(uuid "e67b22f9-c910-4bdc-ae3f-4749aae19bf5")
-	)
-	(wire
-		(pts
-			(xy 373.38 52.07) (xy 388.62 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e6d828ad-58d3-4045-b479-f405f0078e29")
 	)
 	(wire
 		(pts
@@ -8296,6 +8296,16 @@
 		)
 		(uuid "290ed119-97e8-4a36-9de9-da0d970bfd36")
 	)
+	(label "ESP32_BOOT"
+		(at 388.62 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "31715b16-f579-4d0d-9c0e-eb91257585e6")
+	)
 	(label "LCD_RST"
 		(at 387.35 77.47 0)
 		(effects
@@ -8325,16 +8335,6 @@
 			(justify left bottom)
 		)
 		(uuid "38f79d6f-e536-4192-a5dc-ea91ee6a2cfa")
-	)
-	(label ""
-		(at 388.62 52.07 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3b8b9e05-b4e2-4e87-b12b-c00f6696f71e")
 	)
 	(label "ESP32_EN"
 		(at 273.05 36.83 180)
@@ -8616,6 +8616,16 @@
 		)
 		(uuid "d2bd4b76-865c-4c8c-8312-d4d59493bfe6")
 	)
+	(label "ESP32_BOOT"
+		(at 128.27 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d2cc7254-ead1-4d95-957c-fb6e8c812302")
+	)
 	(label "MD_DIAG"
 		(at 387.35 90.17 0)
 		(effects
@@ -8716,16 +8726,6 @@
 		)
 		(uuid "ed05bec6-2ce6-4c35-bbf4-7bdf988095fc")
 	)
-	(label "BOOT_IO0"
-		(at 388.62 52.07 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ee9e70cb-99bc-48a3-a470-7a1dcb7b1f8c")
-	)
 	(label "MD_STDBY"
 		(at 288.29 208.28 0)
 		(effects
@@ -8755,16 +8755,6 @@
 			(justify left bottom)
 		)
 		(uuid "f1f3823c-b94c-44cb-b604-6ffa192ec142")
-	)
-	(label "BOOT_IO0"
-		(at 130.81 105.41 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f76f8468-8d2b-4749-831f-bd773bbfc1e3")
 	)
 	(label "LCD_IO2"
 		(at 387.35 69.85 0)
@@ -11737,85 +11727,6 @@
 			(project "Pomodoro PCB"
 				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
 					(reference "#PWR044")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 135.89 105.41 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5bdfa67e-3a2c-4c4c-90b8-4f232b7e3301")
-		(property "Reference" "TP7"
-			(at 138.43 107.4419 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "BOOT"
-			(at 138.43 109.9819 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Testpoint_F&B:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
-			(at 130.81 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 130.81 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 135.89 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "731732f3-4b62-4224-b3be-ae3e7944c56d")
-		)
-		(instances
-			(project "Pomodoro PCB"
-				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
-					(reference "TP7")
 					(unit 1)
 				)
 			)
@@ -15666,6 +15577,85 @@
 			(project "Pomodoro PCB"
 				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
 					(reference "#PWR024")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 137.16 101.6 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ac4bcc79-a32c-4345-985a-bc0165471d70")
+		(property "Reference" "TP7"
+			(at 139.7 103.6319 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "BOOT"
+			(at 139.7 106.1719 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Testpoint_F&B:TestPoint_F&B_Silk_THTPad_D2.5mm_Drill1.2mm"
+			(at 132.08 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 137.16 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "27a37fc5-ece8-4277-a9b8-8777f95e442c")
+		)
+		(instances
+			(project "Pomodoro PCB"
+				(path "/293abe66-6e16-4fab-9691-d6ea1e0d171d"
+					(reference "TP7")
 					(unit 1)
 				)
 			)

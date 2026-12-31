@@ -8,6 +8,7 @@ typedef struct {
     uint8_t intervals;
     uint8_t short_break_duration; 
     uint8_t long_break_duration;
+    bool sound;
 } timer_settings_t;
 
 typedef enum {
@@ -26,11 +27,11 @@ typedef struct {
 } field_limits_t;
 
 static const char *k_label_fmt[SEL_COUNT] = {
-    "%02d:00", "%02d", "%02d:00", "%02d:00" 
+    "%02d:00", "%02d", "%02d:00", "%02d:00", "%c"
 };
 
 static const char *info_label[SEL_COUNT] = {
-    "WORK", "INT", "S BREAK", "L BREAK"
+    "WORK", "INT", "S BREAK", "L BREAK", "SOUND"
 };
 
 extern timer_settings_t timer_settings;

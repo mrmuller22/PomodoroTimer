@@ -11,7 +11,8 @@ timer_settings_t timer_settings = {
     .work_duration = 25,
     .intervals = 4,
     .short_break_duration = 5,
-    .long_break_duration = 15
+    .long_break_duration = 15,
+    .sound = true,
 };
 
 static const field_limits_t k_limits[SEL_COUNT] = {
@@ -19,6 +20,7 @@ static const field_limits_t k_limits[SEL_COUNT] = {
     [SEL_INTERVALS]         = { .min = 1, .max = 10, .step = 1, .def = 4},
     [SEL_SHORT_BREAK_DURATION]     = { .min = 5, .max = 30, .step = 5, .def = 5},
     [SEL_LONG_BREAK_DURATION]      = { .min = 10, .max = 60, .step = 5, .def = 15},
+    // [SEL_SOUND]                    = { .min = 0, .max = 1, .step = 5, .def = 1}
 };
 
 volatile bool timer_active = false;
@@ -34,6 +36,7 @@ void settings_load_defaults(timer_settings_t *s) {
     s->intervals        = k_limits[SEL_INTERVALS].def;
     s->short_break_duration = k_limits[SEL_SHORT_BREAK_DURATION].def;
     s->long_break_duration  = k_limits[SEL_LONG_BREAK_DURATION].def;
+    
 }
 
 uint8_t get_current_settings_field(void) {

@@ -1,0 +1,104 @@
+** Drc report for Pomodoro PCB.kicad_pcb **
+** Created on 2026-12-31T12:41:22 **
+** Report includes: Errors **
+
+** Found 21 DRC violations **
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(171.0000 mm, 59.6500 mm): Pad 1 [Net-(U4-W)] of U4 on F.Cu
+    @(171.0000 mm, 60.0500 mm): Pad 2 [Net-(U4-VCP)] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(171.0000 mm, 60.4500 mm): Pad 3 [/MD_UH] of U4 on F.Cu
+    @(171.0000 mm, 60.0500 mm): Pad 2 [Net-(U4-VCP)] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(171.0000 mm, 60.8500 mm): Pad 4 [/MD_VH] of U4 on F.Cu
+    @(171.0000 mm, 60.4500 mm): Pad 3 [/MD_UH] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(171.0000 mm, 61.2500 mm): Pad 5 [/MD_WH] of U4 on F.Cu
+    @(171.0000 mm, 60.8500 mm): Pad 4 [/MD_VH] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1909 mm)
+    Local override; error
+    @(171.6500 mm, 61.9000 mm): Pad 6 [/MD_UL] of U4 on F.Cu
+    @(171.0000 mm, 61.2500 mm): Pad 5 [/MD_WH] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(172.0500 mm, 61.9000 mm): Pad 7 [/MD_WL] of U4 on F.Cu
+    @(172.4500 mm, 61.9000 mm): Pad 8 [GND] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(172.0500 mm, 61.9000 mm): Pad 7 [/MD_WL] of U4 on F.Cu
+    @(171.6500 mm, 61.9000 mm): Pad 6 [/MD_UL] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(172.8500 mm, 61.9000 mm): Pad 9 [GND] of U4 on F.Cu
+    @(173.2500 mm, 61.9000 mm): Pad 10 [/MD_VL] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1909 mm)
+    Local override; error
+    @(173.2500 mm, 61.9000 mm): Pad 10 [/MD_VL] of U4 on F.Cu
+    @(173.9000 mm, 61.2500 mm): Pad 11 [/MD_STDBY] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(173.9000 mm, 61.2500 mm): Pad 11 [/MD_STDBY] of U4 on F.Cu
+    @(173.9000 mm, 60.8500 mm): Pad 12 [/MD_DIAG] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(173.9000 mm, 60.4500 mm): Pad 13 [Net-(U4-1.8VOUT)] of U4 on F.Cu
+    @(173.9000 mm, 60.0500 mm): Pad 14 [GND] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(173.9000 mm, 60.4500 mm): Pad 13 [Net-(U4-1.8VOUT)] of U4 on F.Cu
+    @(173.9000 mm, 60.8500 mm): Pad 12 [/MD_DIAG] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(173.9000 mm, 59.6500 mm): Pad 15 [Net-(U4-U)] of U4 on F.Cu
+    @(173.9000 mm, 60.0500 mm): Pad 14 [GND] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1909 mm)
+    Local override; error
+    @(173.2500 mm, 59.0000 mm): Pad 16 [GND] of U4 on F.Cu
+    @(173.9000 mm, 59.6500 mm): Pad 15 [Net-(U4-U)] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(172.8500 mm, 59.0000 mm): Pad 17 [Net-(U4-V)] of U4 on F.Cu
+    @(173.2500 mm, 59.0000 mm): Pad 16 [GND] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(172.8500 mm, 59.0000 mm): Pad 17 [Net-(U4-V)] of U4 on F.Cu
+    @(172.4500 mm, 59.0000 mm): Pad 18 [+5V] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(172.4500 mm, 59.0000 mm): Pad 18 [+5V] of U4 on F.Cu
+    @(172.0500 mm, 59.0000 mm): Pad 19 [unconnected-(U4-NC-Pad19)] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)
+    Local override; error
+    @(172.0500 mm, 59.0000 mm): Pad 19 [unconnected-(U4-NC-Pad19)] of U4 on F.Cu
+    @(171.6500 mm, 59.0000 mm): Pad 20 [GND] of U4 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1909 mm)
+    Local override; error
+    @(171.6500 mm, 59.0000 mm): Pad 20 [GND] of U4 on F.Cu
+    @(171.0000 mm, 59.6500 mm): Pad 1 [Net-(U4-W)] of U4 on F.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3448 mm)
+    Rule: board setup constraints edge; error
+    @(206.5000 mm, 68.0000 mm): Circle on Edge.Cuts
+    @(212.8574 mm, 69.0578 mm): Track [/LCD_IO1] on B.Cu, length 7.2918 mm
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.3448 mm)
+    Rule: board setup constraints edge; error
+    @(206.5000 mm, 68.0000 mm): Circle on Edge.Cuts
+    @(212.8574 mm, 73.2424 mm): Track [/LCD_IO1] on B.Cu, length 4.1846 mm
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
